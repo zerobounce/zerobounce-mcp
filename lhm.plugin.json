@@ -1,0 +1,2143 @@
+{
+  "author": "ZeroBounce",
+  "description": "Model Context Protocol server for ZeroBounce email validation, verification, and intelligence. Provides comprehensive email validation, AI scoring, email finder, domain search, and bulk processing capabilities for AI coding assistants.",
+  "homepage": "https://github.com/zerobounce/zerobounce-mcp#readme",
+  "identifier": "zerobounce-zerobounce-mcp",
+  "name": "ZeroBounce MCP Server",
+  "prompts": [
+    {
+      "name": "check_email_before_sending",
+      "title": "Check an address before sending",
+      "description": "Validate one email address and say whether it is safe to send to.",
+      "arguments": [
+        {
+          "name": "email",
+          "description": "The email address to check",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "clean_email_list",
+      "title": "Clean an email list",
+      "description": "Validate a list of addresses and say which to keep and which to remove.",
+      "arguments": [
+        {
+          "name": "emails",
+          "description": "The addresses, separated by commas, spaces or new lines",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "find_work_email",
+      "title": "Find someone's work email",
+      "description": "Find a person's work email address from their name and company or domain.",
+      "arguments": [
+        {
+          "name": "first_name",
+          "description": "The person's first name",
+          "required": true
+        },
+        {
+          "name": "last_name",
+          "description": "The person's last name",
+          "required": false
+        },
+        {
+          "name": "company",
+          "description": "Company name or domain, e.g. example.com",
+          "required": true
+        }
+      ]
+    },
+    {
+      "name": "inbox_placement_test",
+      "title": "Run an inbox placement test",
+      "description": "Set up an inbox placement test and explain how to send to its seed addresses.",
+      "arguments": [
+        {
+          "name": "sender_email",
+          "description": "The From address the test email will be sent from",
+          "required": true
+        }
+      ]
+    }
+  ],
+  "resources": [
+    {
+      "name": "ZeroBounce Configuration",
+      "uri": "zerobounce://config",
+      "description": "Current ZeroBounce API configuration",
+      "mimeType": "application/json"
+    }
+  ],
+  "tags": [
+    "zerobounce",
+    "email-validation",
+    "email-verification",
+    "mcp",
+    "mcp-server",
+    "model-context-protocol",
+    "email",
+    "ai-tools",
+    "cursor",
+    "claude",
+    "email-finder",
+    "domain-search",
+    "ai-scoring",
+    "bulk-validation"
+  ],
+  "tools": [
+    {
+      "name": "validate",
+      "title": "Validate email",
+      "description": "Validate a single email: status, sub-status, and hygiene fields.\nWhen to use: When the user wants deliverability or list-hygiene for one address (not bulk upload).\nParameters: email — address to validate; ipAddress (optional) — subscriber IP if known; timeout (optional, 3-60) — seconds ZeroBounce may spend before answering unknown; activityData (optional) — include activity data; verifyPlus (optional) — deeper verification where available; domainInfo (optional) — website availability and WHOIS registrant for the domain; usePost (optional) — send as POST.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "The email address to validate"
+          },
+          "ipAddress": {
+            "type": "string",
+            "description": "Optional IP address of the user (helps improve accuracy)"
+          },
+          "timeout": {
+            "type": "number",
+            "description": "Validation timeout in seconds (3–60)"
+          },
+          "activityData": {
+            "type": "boolean",
+            "description": "Include activity data on the validation result"
+          },
+          "verifyPlus": {
+            "type": "boolean",
+            "description": "Use Verify+ validation for this request"
+          },
+          "domainInfo": {
+            "type": "boolean",
+            "description": "Add domain_website_exists and domain_registrant_company_name (WHOIS) for the domain"
+          },
+          "usePost": {
+            "type": "boolean",
+            "description": "When true, uses POST /validate with form-encoded body (same parameters as GET)"
+          }
+        },
+        "required": ["email"]
+      },
+      "annotations": {
+        "title": "Validate email",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "validate_email",
+      "title": "Validate email (alias)",
+      "description": "Alias for validate — single-email validation.\nWhen to use: Same as validate; use when the client exposes this name.\nParameters: email; ipAddress (optional) — subscriber IP if known; timeout (optional, 3-60) — seconds ZeroBounce may spend before answering unknown; activityData (optional) — include activity data; verifyPlus (optional) — deeper verification where available; domainInfo (optional) — website availability and WHOIS registrant for the domain; usePost (optional) — send as POST.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "The email address to validate"
+          },
+          "ipAddress": {
+            "type": "string",
+            "description": "Optional IP address of the user (helps improve accuracy)"
+          },
+          "timeout": {
+            "type": "number",
+            "description": "Validation timeout in seconds (3–60)"
+          },
+          "activityData": {
+            "type": "boolean",
+            "description": "Include activity data on the validation result"
+          },
+          "verifyPlus": {
+            "type": "boolean",
+            "description": "Use Verify+ validation for this request"
+          },
+          "domainInfo": {
+            "type": "boolean",
+            "description": "Add domain_website_exists and domain_registrant_company_name (WHOIS) for the domain"
+          },
+          "usePost": {
+            "type": "boolean",
+            "description": "When true, uses POST /validate with form-encoded body (same parameters as GET)"
+          }
+        },
+        "required": ["email"]
+      },
+      "annotations": {
+        "title": "Validate email (alias)",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "validate_batch",
+      "title": "Validate email list",
+      "description": "Validate up to 200 emails in one request.\nWhen to use: When the user has a small list to validate in one shot (not a CSV upload).\nParameters: emails — array of addresses (or CSV rows with emailAddressColumn); optional timeout (10-120), activityData, verifyPlus.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "emails": {
+            "type": "array",
+            "items": {
+              "type": "string"
+            },
+            "description": "Array of email addresses to validate (at most 200)"
+          },
+          "emailAddressColumn": {
+            "type": "number",
+            "description": "Optional 0-based column index when each entry is a CSV row; the email is read from that column. Omit when entries are plain email addresses."
+          },
+          "timeout": {
+            "type": "number",
+            "description": "Batch validation timeout in seconds (10–120)"
+          },
+          "activityData": {
+            "type": "boolean",
+            "description": "Include activity data on each validation result"
+          },
+          "verifyPlus": {
+            "type": "boolean",
+            "description": "Use Verify+ validation for this batch"
+          }
+        },
+        "required": ["emails"]
+      },
+      "annotations": {
+        "title": "Validate email list",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_credits",
+      "title": "Get credit balance",
+      "description": "Remaining ZeroBounce credits for the account.\nWhen to use: Check balance before credit-spending tools, or when the user asks how many credits they have.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Get credit balance",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_account_credits",
+      "title": "Get credit balance (alias)",
+      "description": "Alias for get_credits — same balance query.\nWhen to use: Same as get_credits; prefer get_credits unless the client already lists this name.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Get credit balance (alias)",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_api_usage",
+      "title": "Get API usage",
+      "description": "API usage totals between two calendar dates.\nWhen to use: Audit call volume, reconcile billing, or answer how much API was used in a period.\nParameters: startDate and endDate — inclusive dates in YYYY-MM-DD (ISO 8601). endDate must be on or after startDate. Example: last 7 days — set startDate to today minus 6 days and endDate to today.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "startDate": {
+            "type": "string",
+            "description": "Start date in YYYY-MM-DD format"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "End date in YYYY-MM-DD format"
+          }
+        },
+        "required": ["startDate", "endDate"]
+      },
+      "annotations": {
+        "title": "Get API usage",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "send_file",
+      "title": "Upload file for validation",
+      "description": "Upload a CSV for bulk email validation.\nWhen to use: When the user wants to start a new bulk validation job from list data.\nParameters: fileContent — CSV text; fileName — e.g. list.csv; hasHeaderRow (optional); emailAddressColumn — 0-based column of the email addresses; optional firstNameColumn, lastNameColumn, genderColumn, ipAddressColumn, removeDuplicate, allowPhase2, returnUrl.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileContent": {
+            "type": "string",
+            "description": "CSV file content as a string"
+          },
+          "fileName": {
+            "type": "string",
+            "description": "Name of the file"
+          },
+          "hasHeaderRow": {
+            "type": "boolean",
+            "description": "Whether the first row of the file is a header row. Sent as false when not given."
+          },
+          "returnUrl": {
+            "type": "string",
+            "description": "Optional HTTPS callback URL when processing completes. Only use trusted URLs you control; an attacker-controlled URL can receive bulk results."
+          },
+          "removeDuplicate": {
+            "type": "boolean",
+            "description": "Whether to remove duplicate emails (sent as remove_duplicate). Left out, it is sent as false."
+          },
+          "allowPhase2": {
+            "type": "boolean",
+            "description": "Whether to allow phase 2 processing (sent as allow_phase_2). Sent only when given."
+          },
+          "emailAddressColumn": {
+            "type": "number",
+            "description": "Column index (0-based) containing email addresses. Defaults to 0 (first column)."
+          },
+          "firstNameColumn": {
+            "type": "number",
+            "description": "Column index (0-based) containing first names."
+          },
+          "lastNameColumn": {
+            "type": "number",
+            "description": "Column index (0-based) containing last names."
+          },
+          "genderColumn": {
+            "type": "number",
+            "description": "Column index (0-based) containing gender values."
+          },
+          "ipAddressColumn": {
+            "type": "number",
+            "description": "Column index (0-based) containing IP addresses."
+          }
+        },
+        "required": ["fileContent", "fileName"]
+      },
+      "annotations": {
+        "title": "Upload file for validation",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "file_status",
+      "title": "Bulk validation status",
+      "description": "Processing status for a bulk validation job.\nWhen to use: After a bulk validation was started (send_file or the ZeroBounce app), poll until complete before get_file.\nParameters: fileId — ZeroBounce bulk file identifier, as returned by send_file.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID returned from send_file"
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Bulk validation status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_file",
+      "title": "Download validation results",
+      "description": "Download results for a completed bulk validation file.\nWhen to use: After file_status shows completion, fetch the results CSV.\nParameters: fileId — bulk validation id; downloadType (optional) — phase_1, phase_2 or combined; activityData (optional) — include activity columns when supported.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID returned from send_file"
+          },
+          "downloadType": {
+            "type": "string",
+            "enum": ["phase_1", "phase_2", "combined"],
+            "description": "Which results to download: phase_1, phase_2 or combined (sent as download_type)."
+          },
+          "activityData": {
+            "type": "boolean",
+            "description": "Include activity data columns (sent as activity_data)."
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Download validation results",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_file",
+      "title": "Delete validation file",
+      "description": "Delete a bulk validation file/job.\nWhen to use: When the user explicitly wants to remove a bulk validation job from the account.\nParameters: fileId — ZeroBounce bulk file identifier.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID to delete"
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Delete validation file",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "scoring_send_file",
+      "title": "Upload file for scoring",
+      "description": "Upload a CSV for bulk scoring.\nWhen to use: When the user wants to start a new bulk scoring job.\nParameters: fileContent — CSV text; fileName — e.g. list.csv; hasHeaderRow (optional); emailAddressColumn — 0-based column of the email addresses; optional removeDuplicate, returnUrl.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileContent": {
+            "type": "string",
+            "description": "CSV file content as a string"
+          },
+          "fileName": {
+            "type": "string",
+            "description": "Name of the file"
+          },
+          "hasHeaderRow": {
+            "type": "boolean",
+            "description": "Whether the first row of the file is a header row. Sent as false when not given."
+          },
+          "returnUrl": {
+            "type": "string",
+            "description": "Optional HTTPS callback URL when processing completes. Only use trusted URLs you control; an attacker-controlled URL can receive bulk results."
+          },
+          "removeDuplicate": {
+            "type": "boolean",
+            "description": "Whether to remove duplicate emails (sent as remove_duplicate). Left out, it is sent as false."
+          },
+          "emailAddressColumn": {
+            "type": "number",
+            "description": "Column index (0-based) containing email addresses. Defaults to 0 (first column)."
+          }
+        },
+        "required": ["fileContent", "fileName"]
+      },
+      "annotations": {
+        "title": "Upload file for scoring",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "scoring_file_status",
+      "title": "Bulk scoring status",
+      "description": "Processing status for a bulk scoring job.\nWhen to use: After a bulk scoring job was started (scoring_send_file or the ZeroBounce app), poll until complete before scoring_get_file.\nParameters: fileId — bulk scoring file identifier.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID returned from scoring_send_file"
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Bulk scoring status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "scoring_get_file",
+      "title": "Download scoring results",
+      "description": "Download results for a completed bulk scoring file.\nWhen to use: After scoring_file_status completes, retrieve the scoring CSV.\nParameters: fileId; downloadType (optional) — phase_1, phase_2 or combined.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID returned from scoring_send_file"
+          },
+          "downloadType": {
+            "type": "string",
+            "enum": ["phase_1", "phase_2", "combined"],
+            "description": "Which results to download: phase_1, phase_2 or combined (sent as download_type)."
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Download scoring results",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "scoring_delete_file",
+      "title": "Delete scoring file",
+      "description": "Delete a bulk scoring file/job.\nWhen to use: When the user explicitly wants to remove a bulk scoring job.\nParameters: fileId — bulk scoring file identifier.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID to delete"
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Delete scoring file",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "score_email",
+      "title": "Score email",
+      "description": "AI score (0-10) for how likely one address is to engage, with the signals behind it.\nWhen to use: When the user asks how good or engaged an address is, beyond valid/invalid.\nParameters: email — address to score; usePost (optional) — send as POST.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address to score"
+          },
+          "usePost": {
+            "type": "boolean",
+            "description": "When true, uses POST with form-encoded api_key and email"
+          }
+        },
+        "required": ["email"]
+      },
+      "annotations": {
+        "title": "Score email",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "find_email_format",
+      "title": "Find email address",
+      "description": "Guess a work email from name plus domain or company.\nWhen to use: Lead enrichment when the user has a person's name and either company domain or company name.\nParameters: firstName (required); lastName, middleName (optional); domain OR company (exactly one required — not both).\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Domain to search for email addresses"
+          },
+          "firstName": {
+            "type": "string",
+            "description": "First name of the person (required)"
+          },
+          "middleName": {
+            "type": "string",
+            "description": "Middle name of the person"
+          },
+          "lastName": {
+            "type": "string",
+            "description": "Last name of the person"
+          },
+          "company": {
+            "type": "string",
+            "description": "Company name"
+          }
+        },
+        "required": ["firstName"]
+      },
+      "annotations": {
+        "title": "Find email address",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "find_domain",
+      "title": "Find company domain",
+      "description": "Domain discovery from company name or domain hint.\nWhen to use: Enrichment when the user needs the corporate domain for a company (or details for a domain).\nParameters: domain OR company — pass exactly one, not both.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "domain": {
+            "type": "string",
+            "description": "Domain to look up (e.g. example.com)"
+          },
+          "company": {
+            "type": "string",
+            "description": "Company name to look up (alternative to domain)"
+          }
+        },
+        "required": []
+      },
+      "annotations": {
+        "title": "Find company domain",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_activity",
+      "title": "Get email activity",
+      "description": "Engagement / activity signals for one email address.\nWhen to use: When the user needs open/click-style activity for a specific address they already have.\nParameters: email — full email address to look up.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "email": {
+            "type": "string",
+            "description": "Email address to get activity data for"
+          }
+        },
+        "required": ["email"]
+      },
+      "annotations": {
+        "title": "Get email activity",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "send_email_finder_file",
+      "title": "Upload file for email finder",
+      "description": "Upload a CSV of names and domains to find their work email addresses in bulk.\nWhen to use: When the user has a list of people and company domains and wants their emails.\nParameters: fileContent — CSV text; fileName — e.g. list.csv; hasHeaderRow (optional); domainColumn — 0-based column of the domain; firstNameColumn or fullNameColumn (one is required); optional lastNameColumn, middleNameColumn.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileContent": {
+            "type": "string",
+            "description": "CSV file content as a string"
+          },
+          "fileName": {
+            "type": "string",
+            "description": "Name of the file"
+          },
+          "hasHeaderRow": {
+            "type": "boolean",
+            "description": "Whether the first row of the file is a header row. Sent as false when not given."
+          },
+          "domainColumn": {
+            "type": "number",
+            "description": "Column index (0-based) containing domain names. Defaults to 0 (first column)."
+          },
+          "fullNameColumn": {
+            "type": "number",
+            "description": "Column index (0-based) containing full name values. Give this or firstNameColumn."
+          },
+          "firstNameColumn": {
+            "type": "number",
+            "description": "Column index (0-based) containing first names. Give this or fullNameColumn."
+          },
+          "middleNameColumn": {
+            "type": "number",
+            "description": "Column index (0-based) containing middle names."
+          },
+          "lastNameColumn": {
+            "type": "number",
+            "description": "Column index (0-based) containing last names."
+          }
+        },
+        "required": ["fileContent", "fileName"]
+      },
+      "annotations": {
+        "title": "Upload file for email finder",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "email_finder_file_status",
+      "title": "Bulk email finder status",
+      "description": "Processing status for a bulk email finder job.\nWhen to use: After send_email_finder_file, poll until complete before email_finder_get_file.\nParameters: fileId — as returned by send_email_finder_file.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID returned from send_email_finder_file"
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Bulk email finder status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "email_finder_get_file",
+      "title": "Download email finder results",
+      "description": "Download results for a completed bulk email finder file.\nWhen to use: After email_finder_file_status shows completion.\nParameters: fileId — bulk email finder file identifier.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID returned from send_email_finder_file"
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Download email finder results",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "email_finder_delete_file",
+      "title": "Delete email finder file",
+      "description": "Delete a bulk email finder file/job.\nWhen to use: When the user explicitly wants to remove a bulk email finder job.\nParameters: fileId — bulk email finder file identifier.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID to delete"
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Delete email finder file",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "send_domain_search_file",
+      "title": "Upload file for domain search",
+      "description": "Upload a CSV of domains to find each domain's email format in bulk.\nWhen to use: When the user has a list of company domains and wants how their addresses are formed.\nParameters: fileContent — CSV text; fileName — e.g. list.csv; hasHeaderRow (optional); domainColumn — 0-based column of the domain.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileContent": {
+            "type": "string",
+            "description": "CSV file content as a string"
+          },
+          "fileName": {
+            "type": "string",
+            "description": "Name of the file"
+          },
+          "hasHeaderRow": {
+            "type": "boolean",
+            "description": "Whether the first row of the file is a header row. Sent as false when not given."
+          },
+          "domainColumn": {
+            "type": "number",
+            "description": "Column index (0-based) containing domain names. Defaults to 0 (first column)."
+          }
+        },
+        "required": ["fileContent", "fileName"]
+      },
+      "annotations": {
+        "title": "Upload file for domain search",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "domain_search_file_status",
+      "title": "Bulk domain search status",
+      "description": "Processing status for a bulk domain search job.\nWhen to use: After send_domain_search_file, poll until complete before domain_search_get_file.\nParameters: fileId — as returned by send_domain_search_file.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID returned from send_domain_search_file"
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Bulk domain search status",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "domain_search_get_file",
+      "title": "Download domain search results",
+      "description": "Download results for a completed bulk domain search file.\nWhen to use: After domain_search_file_status shows completion.\nParameters: fileId — bulk domain search file identifier.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID returned from send_domain_search_file"
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Download domain search results",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "domain_search_delete_file",
+      "title": "Delete domain search file",
+      "description": "Delete a bulk domain search file/job.\nWhen to use: When the user explicitly wants to remove a bulk domain search job.\nParameters: fileId — bulk domain search file identifier.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID to delete"
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Delete domain search file",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "send_list_evaluator_file",
+      "title": "Evaluate a list",
+      "description": "Upload a CSV to the List Evaluator, which estimates a list's quality from a sample and uses no credits.\nWhen to use: When the user wants a quick quality estimate of a list before spending credits to validate it.\nParameters: fileContent — CSV text; fileName — e.g. list.csv; emailAddressColumn — 0-based column of the email addresses.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileContent": {
+            "type": "string",
+            "description": "CSV file content"
+          },
+          "fileName": {
+            "type": "string",
+            "description": "File name"
+          },
+          "emailAddressColumn": {
+            "type": "number",
+            "description": "0-based column index for email addresses"
+          }
+        },
+        "required": ["fileContent", "fileName"]
+      },
+      "annotations": {
+        "title": "Evaluate a list",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_list_evaluator_result",
+      "title": "List Evaluator result",
+      "description": "Progress and quality estimate (valid, invalid, catch-all, abuse percentages) of a List Evaluator run.\nWhen to use: After send_list_evaluator_file; when finished, send_evaluated_file can validate the list.\nParameters: fileId — as returned by send_list_evaluator_file.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID from send_file"
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "List Evaluator result",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "send_evaluated_file",
+      "title": "Validate an evaluated list",
+      "description": "Start a bulk validation of a list the List Evaluator has finished.\nWhen to use: After get_list_evaluator_result shows finished and the user wants the whole list validated.\nParameters: fileId — the List Evaluator file id (no upload needed).\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "file_id returned by list_evaluator_send_file"
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Validate an evaluated list",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "add_filter",
+      "title": "Add allow/block filter",
+      "description": "Always allow or always block an email, domain, MX or TLD in this account's validations.\nWhen to use: When the user explicitly wants a validation override for an address or domain.\nParameters: rule — allow or block; target — email, domain, mx or tld; value — the address, domain, MX host or TLD.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": ["rule", "target", "value"]
+      },
+      "annotations": {
+        "title": "Add allow/block filter",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "list_filters",
+      "title": "List allow/block filters",
+      "description": "The account's allow and block filters (rule, target, value).\nWhen to use: When the user asks which emails, domains, MX or TLDs are always allowed or blocked.\nParameters: usePost (optional) — send as POST.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "usePost": {
+            "type": "boolean"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List allow/block filters",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_filter",
+      "title": "Delete allow/block filter",
+      "description": "Remove an allow or block filter.\nWhen to use: When the user explicitly wants a filter removed (see list_filters for the exact values).\nParameters: rule, target, value — exactly as the filter was added.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "rule": {
+            "type": "string"
+          },
+          "target": {
+            "type": "string"
+          },
+          "value": {
+            "type": "string"
+          }
+        },
+        "required": ["rule", "target", "value"]
+      },
+      "annotations": {
+        "title": "Delete allow/block filter",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_s3files",
+      "title": "List Amazon S3 files",
+      "description": "Files in the Amazon S3 bucket connected to the ZeroBounce account.\nWhen to use: Before starting an S3 bulk job, to find the fileName to use.\nParameters: bucket (optional) — bucket name; search (optional) — part of the file name.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "bucket": {
+            "type": "string",
+            "description": "Input bucket (optional if configured in UI)"
+          },
+          "search": {
+            "type": "string",
+            "description": "Filter results by file name"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List Amazon S3 files",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "validate_s3file",
+      "title": "Validate an S3 file",
+      "description": "Start a bulk validation of a file already in the Amazon S3 storage connected to the ZeroBounce account.\nWhen to use: When the user's list is in their Amazon S3 storage rather than uploaded here.\nParameters: fileName — the file's name in that storage (see list_s3files); returnUrl — HTTPS URL notified when the job finishes (required by the API); hasHeaderRow (optional) — whether the first row is a header; removeDuplicates (optional).\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "description": "Path/key of the object in your configured S3 bucket"
+          },
+          "returnUrl": {
+            "type": "string",
+            "description": "HTTPS callback URL notified when the job completes. Required: the API refuses a job without one. Only use trusted URLs you control; an attacker-controlled URL can receive bulk results."
+          },
+          "hasHeaderRow": {
+            "type": "boolean",
+            "description": "Whether the first row is a header row. Defaults to false."
+          },
+          "removeDuplicates": {
+            "type": "boolean",
+            "description": "Whether to drop duplicate rows before processing."
+          }
+        },
+        "required": ["fileName", "returnUrl"]
+      },
+      "annotations": {
+        "title": "Validate an S3 file",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "score_s3file",
+      "title": "Score an S3 file",
+      "description": "Start a bulk AI scoring of a file already in the Amazon S3 storage connected to the ZeroBounce account.\nWhen to use: When the user's list is in their Amazon S3 storage rather than uploaded here.\nParameters: fileName — the file's name in that storage (see list_s3files); returnUrl — HTTPS URL notified when the job finishes (required by the API); hasHeaderRow (optional) — whether the first row is a header; removeDuplicates (optional).\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "description": "Path/key of the object in your configured S3 bucket"
+          },
+          "returnUrl": {
+            "type": "string",
+            "description": "HTTPS callback URL notified when the job completes. Required: the API refuses a job without one. Only use trusted URLs you control; an attacker-controlled URL can receive bulk results."
+          },
+          "hasHeaderRow": {
+            "type": "boolean",
+            "description": "Whether the first row is a header row. Defaults to false."
+          },
+          "removeDuplicates": {
+            "type": "boolean",
+            "description": "Whether to drop duplicate rows before processing."
+          }
+        },
+        "required": ["fileName", "returnUrl"]
+      },
+      "annotations": {
+        "title": "Score an S3 file",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "email_finder_s3file",
+      "title": "Find emails for an S3 file",
+      "description": "Start a bulk email finder of a file already in the Amazon S3 storage connected to the ZeroBounce account.\nWhen to use: When the user's list is in their Amazon S3 storage rather than uploaded here.\nParameters: fileName — the file's name in that storage (see list_s3files); returnUrl — HTTPS URL notified when the job finishes (required by the API); hasHeaderRow (optional) — whether the first row is a header; removeDuplicates (optional).\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "description": "Path/key of the object in your configured S3 bucket"
+          },
+          "returnUrl": {
+            "type": "string",
+            "description": "HTTPS callback URL notified when the job completes. Required: the API refuses a job without one. Only use trusted URLs you control; an attacker-controlled URL can receive bulk results."
+          },
+          "hasHeaderRow": {
+            "type": "boolean",
+            "description": "Whether the first row is a header row. Defaults to false."
+          },
+          "removeDuplicates": {
+            "type": "boolean",
+            "description": "Whether to drop duplicate rows before processing."
+          }
+        },
+        "required": ["fileName", "returnUrl"]
+      },
+      "annotations": {
+        "title": "Find emails for an S3 file",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "domain_search_s3file",
+      "title": "Search domains in an S3 file",
+      "description": "Start a bulk domain search of a file already in the Amazon S3 storage connected to the ZeroBounce account.\nWhen to use: When the user's list is in their Amazon S3 storage rather than uploaded here.\nParameters: fileName — the file's name in that storage (see list_s3files); returnUrl — HTTPS URL notified when the job finishes (required by the API); hasHeaderRow (optional) — whether the first row is a header; removeDuplicates (optional).\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "description": "Path/key of the object in your configured S3 bucket"
+          },
+          "returnUrl": {
+            "type": "string",
+            "description": "HTTPS callback URL notified when the job completes. Required: the API refuses a job without one. Only use trusted URLs you control; an attacker-controlled URL can receive bulk results."
+          },
+          "hasHeaderRow": {
+            "type": "boolean",
+            "description": "Whether the first row is a header row. Defaults to false."
+          },
+          "removeDuplicates": {
+            "type": "boolean",
+            "description": "Whether to drop duplicate rows before processing."
+          }
+        },
+        "required": ["fileName", "returnUrl"]
+      },
+      "annotations": {
+        "title": "Search domains in an S3 file",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "export_s3file",
+      "title": "Export results to Amazon S3",
+      "description": "Export a finished validation or scoring file back to the connected Amazon S3 bucket.\nWhen to use: When the user wants results written to their S3 bucket.\nParameters: fileId — the finished job's file id; exportBucket (optional) — defaults to the bucket in the account's S3 settings.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID of the completed bulk job"
+          },
+          "exportBucket": {
+            "type": "string",
+            "description": "Destination bucket. Optional: without it the output bucket configured on your ZeroBounce account is used."
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Export results to Amazon S3",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "warmup_list_sending_accounts",
+      "title": "List warmup sending accounts",
+      "description": "Every sending account in warmup for the team, with status and totals.\nWhen to use: When the user asks which mailboxes are warming up or how warmup is going overall.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "List warmup sending accounts",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_get_sending_account",
+      "title": "Warmup sending account",
+      "description": "One warmup sending account: status, engagement rule, onboarding model and dates.\nWhen to use: When the user asks about one address in warmup.\nParameters: fromAddress — the warmup sending address.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromAddress": {
+            "type": "string",
+            "description": "The account from-address"
+          }
+        },
+        "required": ["fromAddress"]
+      },
+      "annotations": {
+        "title": "Warmup sending account",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_add_sending_account",
+      "title": "Add warmup sending account",
+      "description": "Add a from-address to warmup.\nWhen to use: When the user explicitly wants a mailbox added to warmup.\nParameters: fromAddress — the warmup sending address; onboardingModel — self_managed (you run the mailbox; engagementRuleId 0-4 required) or zb_managed (ZeroBounce provisions it); ignoreConflict (optional); emailContent (optional, zb_managed) — {\"types_of_emails\": [\"transactional\", \"newsletter\", \"marketing\"]}; managedSending (optional, zb_managed) — {\"timezone_offset\": -11..14, \"warmup_start_date\": \"YYYY-MM-DD\"}.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromAddress": {
+            "type": "string",
+            "description": "The from-address to warm up"
+          },
+          "onboardingModel": {
+            "type": "string",
+            "enum": ["self_managed", "zb_managed"],
+            "description": "Who runs the mailbox"
+          },
+          "engagementRuleId": {
+            "type": "number",
+            "description": "Standard engagement rule, 0-4 (0 Default, 1 Slow Pace, 2 Repair, 3 Boost, 4 Protect). Required for self_managed."
+          },
+          "ignoreConflict": {
+            "type": "boolean",
+            "description": "Accept the address even if it conflicts with an existing one"
+          },
+          "emailContent": {
+            "type": "object",
+            "description": "zb_managed only: company_name, company_website, company_description, types_of_emails (transactional/newsletter/marketing), example_email"
+          },
+          "managedSending": {
+            "type": "object",
+            "description": "zb_managed only: weekdays_only, timezone, timezone_offset (-11 to 14), warmup_start_date (YYYY-MM-DD)"
+          }
+        },
+        "required": ["fromAddress", "onboardingModel"]
+      },
+      "annotations": {
+        "title": "Add warmup sending account",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "warmup_update_sending_account",
+      "title": "Update warmup sending account",
+      "description": "Change an address's engagement rule, status and auto-enable flag.\nWhen to use: When the user explicitly wants to pause, resume or retune an address's warmup.\nParameters: fromAddress — the warmup sending address; engagementRuleId — 0-4; statusId — e.g. 4 Paused, 5 Disabled; autoEnable — true or false.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromAddress": {
+            "type": "string",
+            "description": "The account from-address"
+          },
+          "engagementRuleId": {
+            "type": "number",
+            "description": "Standard engagement rule, 0-4"
+          },
+          "statusId": {
+            "type": "number",
+            "description": "Status, 0-8 (4 Paused, 5 Disabled)"
+          },
+          "autoEnable": {
+            "type": "boolean",
+            "description": "Accepted as true only for an account that is not active"
+          }
+        },
+        "required": ["fromAddress", "engagementRuleId", "statusId", "autoEnable"]
+      },
+      "annotations": {
+        "title": "Update warmup sending account",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_delete_sending_account",
+      "title": "Delete warmup sending account",
+      "description": "Remove an address from warmup. Cannot be undone.\nWhen to use: Only when the user explicitly asks to remove that address from warmup.\nParameters: fromAddress — the warmup sending address.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromAddress": {
+            "type": "string",
+            "description": "The account from-address"
+          }
+        },
+        "required": ["fromAddress"]
+      },
+      "annotations": {
+        "title": "Delete warmup sending account",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_change_from_address",
+      "title": "Change warmup from-address",
+      "description": "Move a warmup account and its history to a new from-address.\nWhen to use: When the user explicitly renames the mailbox that is warming up.\nParameters: oldFromAddress, newFromAddress.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "oldFromAddress": {
+            "type": "string",
+            "description": "The current from-address"
+          },
+          "newFromAddress": {
+            "type": "string",
+            "description": "The replacement from-address"
+          }
+        },
+        "required": ["oldFromAddress", "newFromAddress"]
+      },
+      "annotations": {
+        "title": "Change warmup from-address",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_list_from_addresses",
+      "title": "List warmup from-addresses",
+      "description": "The team's registered warmup from-addresses.\nWhen to use: To find an address in warmup by part of its name.\nParameters: searchFrom (optional) — part of the address; offset, limit (optional) — paging.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "searchFrom": {
+            "type": "string",
+            "description": "Filter text. Letters, digits and . - _ @ + only."
+          },
+          "offset": {
+            "type": "number",
+            "description": "Non-negative offset; the API defaults to 0"
+          },
+          "limit": {
+            "type": "number",
+            "description": "Page size; the API defaults to 100"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List warmup from-addresses",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_get_engagement_rules",
+      "title": "Warmup engagement rules",
+      "description": "The engagement rule catalogue: -1 Custom, 0 Default, 1 Slow Pace, 2 Repair, 3 Boost, 4 Protect.\nWhen to use: Before setting a rule, or when the user asks what the rules mean.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Warmup engagement rules",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_set_engagement_rule",
+      "title": "Set warmup engagement rule",
+      "description": "Set a standard engagement rule (0-4) on an address.\nWhen to use: When the user explicitly wants a different warmup pace for an address.\nParameters: cFrom — the warmup sending address; ruleId — 0 Default, 1 Slow Pace, 2 Repair, 3 Boost, 4 Protect.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cFrom": {
+            "type": "string",
+            "description": "The warmup address identifier (c_from)"
+          },
+          "ruleId": {
+            "type": "number",
+            "description": "Standard engagement rule, 0-4"
+          }
+        },
+        "required": ["cFrom", "ruleId"]
+      },
+      "annotations": {
+        "title": "Set warmup engagement rule",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_get_custom_engagement",
+      "title": "Custom engagement rule",
+      "description": "An address's custom engagement rule, and whether it can be updated yet (7 day cooldown).\nWhen to use: When the user asks about an address's custom reply/important/click rates.\nParameters: cFrom — the warmup sending address.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cFrom": {
+            "type": "string",
+            "description": "The warmup address identifier (c_from)"
+          }
+        },
+        "required": ["cFrom"]
+      },
+      "annotations": {
+        "title": "Custom engagement rule",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_create_custom_engagement",
+      "title": "Create custom engagement rule",
+      "description": "Create a custom engagement rule for an address; it cannot be changed for 7 days.\nWhen to use: When the user explicitly wants custom reply/important/click rates.\nParameters: cFrom — the warmup sending address; replyPct, importantPct, clickPct — percentages.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cFrom": {
+            "type": "string",
+            "description": "The warmup address identifier (c_from)"
+          },
+          "replyPct": {
+            "type": "number",
+            "description": "Reply percentage, 5-45"
+          },
+          "importantPct": {
+            "type": "number",
+            "description": "Mark-as-important percentage, 5-40"
+          },
+          "clickPct": {
+            "type": "number",
+            "description": "Click percentage, 0-70 and at most importantPct x 1.75"
+          }
+        },
+        "required": ["cFrom", "replyPct", "importantPct", "clickPct"]
+      },
+      "annotations": {
+        "title": "Create custom engagement rule",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "warmup_update_custom_engagement",
+      "title": "Update custom engagement rule",
+      "description": "Update an address's custom engagement rule (allowed 7 days after the last change).\nWhen to use: When the user explicitly wants new custom rates.\nParameters: cFrom — the warmup sending address; replyPct, importantPct, clickPct — percentages.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cFrom": {
+            "type": "string",
+            "description": "The warmup address identifier (c_from)"
+          },
+          "replyPct": {
+            "type": "number",
+            "description": "Reply percentage, 5-45"
+          },
+          "importantPct": {
+            "type": "number",
+            "description": "Mark-as-important percentage, 5-40"
+          },
+          "clickPct": {
+            "type": "number",
+            "description": "Click percentage, 0-70 and at most importantPct x 1.75"
+          }
+        },
+        "required": ["cFrom", "replyPct", "importantPct", "clickPct"]
+      },
+      "annotations": {
+        "title": "Update custom engagement rule",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_delete_custom_engagement",
+      "title": "Delete custom engagement rule",
+      "description": "Delete an address's custom rule and fall back to a standard rule.\nWhen to use: When the user explicitly wants the custom rule removed.\nParameters: cFrom — the warmup sending address; engagementRuleId — the standard rule to use instead (1-4).\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cFrom": {
+            "type": "string",
+            "description": "The warmup address identifier (c_from)"
+          },
+          "engagementRuleId": {
+            "type": "number",
+            "description": "Standard rule to fall back to, 1-4"
+          }
+        },
+        "required": ["cFrom", "engagementRuleId"]
+      },
+      "annotations": {
+        "title": "Delete custom engagement rule",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_get_seeds",
+      "title": "Warmup seeds",
+      "description": "The warmup seed mailboxes.\nWhen to use: When the user asks which seed mailboxes warmup sends to.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Warmup seeds",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_download_seeds",
+      "title": "Download warmup seeds",
+      "description": "The warmup seed list as CSV text (seed, provider).\nWhen to use: When the user wants the seed list as a file or table.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Download warmup seeds",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_get_seed_count",
+      "title": "Warmup seed count",
+      "description": "How many warmup seeds there are.\nWhen to use: When the user asks how many seeds warmup uses.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Warmup seed count",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_get_progress_today",
+      "title": "Warmup progress today",
+      "description": "Today's warmup progress across the team's accounts.\nWhen to use: When the user asks how today's warmup is going.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Warmup progress today",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_get_sent_today",
+      "title": "Warmup emails sent today",
+      "description": "Warmup emails sent today.\nWhen to use: When the user asks how many warmup emails went out today.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Warmup emails sent today",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_get_emails_per_day",
+      "title": "Warmup daily volume",
+      "description": "The current daily warmup volume.\nWhen to use: When the user asks how many warmup emails are sent per day.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Warmup daily volume",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_get_statistics",
+      "title": "Warmup statistics",
+      "description": "Warmup statistics for one address (inbox, spam, replies and more).\nWhen to use: When the user asks how an address is performing in warmup.\nParameters: fromAddress — the warmup sending address.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromAddress": {
+            "type": "string",
+            "description": "The account from-address"
+          }
+        },
+        "required": ["fromAddress"]
+      },
+      "annotations": {
+        "title": "Warmup statistics",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_get_statistics_per_day",
+      "title": "Warmup statistics per day",
+      "description": "Daily warmup statistics for one address between two dates, inclusive.\nWhen to use: When the user asks for a warmup trend over a period.\nParameters: fromAddress — the warmup sending address; startDate, endDate — YYYY-MM-DD.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromAddress": {
+            "type": "string",
+            "description": "The account from-address"
+          },
+          "startDate": {
+            "type": "string",
+            "description": "Start date, YYYY-MM-DD"
+          },
+          "endDate": {
+            "type": "string",
+            "description": "End date, YYYY-MM-DD"
+          }
+        },
+        "required": ["fromAddress", "startDate", "endDate"]
+      },
+      "annotations": {
+        "title": "Warmup statistics per day",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_get_statistics_detailed",
+      "title": "Detailed warmup statistics",
+      "description": "Detailed warmup statistics for one address.\nWhen to use: When the user wants more detail than warmup_get_statistics gives.\nParameters: cFrom — the warmup sending address.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cFrom": {
+            "type": "string",
+            "description": "The warmup address identifier (c_from)"
+          }
+        },
+        "required": ["cFrom"]
+      },
+      "annotations": {
+        "title": "Detailed warmup statistics",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_download_statistics",
+      "title": "Download warmup statistics",
+      "description": "An address's warmup statistics as CSV text.\nWhen to use: When the user wants the statistics as a file or table.\nParameters: cFrom — the warmup sending address.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "cFrom": {
+            "type": "string",
+            "description": "The warmup address identifier (c_from)"
+          }
+        },
+        "required": ["cFrom"]
+      },
+      "annotations": {
+        "title": "Download warmup statistics",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_get_from_address_statistics",
+      "title": "From-address statistics",
+      "description": "Statistics for one warmup from-address.\nWhen to use: When the user asks for an address's overall warmup figures.\nParameters: fromAddress — the warmup sending address.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromAddress": {
+            "type": "string",
+            "description": "The account from-address"
+          }
+        },
+        "required": ["fromAddress"]
+      },
+      "annotations": {
+        "title": "From-address statistics",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "warmup_check_domain_dmarc",
+      "title": "Check SPF, DKIM and DMARC",
+      "description": "SPF, DKIM and DMARC status of a warmup address's domain.\nWhen to use: When the user asks whether their sending domain is authenticated.\nParameters: fromAddress — the warmup sending address (an email address, not a domain); dkimSelector (optional) — e.g. google.\nCREDITS: Does not spend validation credits (Warmup API).",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fromAddress": {
+            "type": "string",
+            "description": "An email address, not a bare domain (e.g. sender@example.com)"
+          },
+          "dkimSelector": {
+            "type": "string",
+            "description": "DKIM selector to look up"
+          }
+        },
+        "required": ["fromAddress"]
+      },
+      "annotations": {
+        "title": "Check SPF, DKIM and DMARC",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_inbox_placement_providers",
+      "title": "Inbox placement providers",
+      "description": "Seed providers (with their ids and seed ids) available for inbox placement tests.\nWhen to use: Before create_inbox_placement_test, to choose providers or seeds.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Inbox placement providers",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_inbox_placement_test_types",
+      "title": "Inbox placement test types",
+      "description": "Supported inbox placement test types and the default one.\nWhen to use: Before create_inbox_placement_test, to pick testType.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Inbox placement test types",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "create_inbox_placement_test",
+      "title": "Create inbox placement test",
+      "description": "Create an inbox placement test; returns the seed addresses the user must send their email to. Uses one of the account's inbox placement tests.\nWhen to use: When the user wants to see whether their email lands in inbox or spam at major providers.\nParameters: name — unique, at most 64 characters; testType (optional) — 1 Email (needs senderEmail), 2 Unique ID, 3 Auto Alias (default); providerIds or seedIds (optional) — limit the seeds (see get_inbox_placement_providers); providers (optional) — [{\"id\": 1, \"maxSeeds\": 5}]. Results also go to the account's saved webhook, which is set in the ZeroBounce dashboard.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "Unique test name, at most 64 characters"
+          },
+          "testType": {
+            "type": "number",
+            "enum": [1, 2, 3],
+            "description": "1 = Email (requires senderEmail), 2 = Unique ID, 3 = Auto Alias"
+          },
+          "senderEmail": {
+            "type": "string",
+            "description": "The From address to match. Required when testType is 1."
+          },
+          "providerIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Use every active seed of these providers (ids from get_inbox_placement_providers)"
+          },
+          "seedIds": {
+            "type": "array",
+            "items": {
+              "type": "number"
+            },
+            "description": "Use these specific seed mailboxes"
+          },
+          "providers": {
+            "type": "array",
+            "description": "Per-provider seed caps",
+            "items": {
+              "type": "object",
+              "properties": {
+                "id": {
+                  "type": "number",
+                  "description": "Provider id"
+                },
+                "maxSeeds": {
+                  "type": "number",
+                  "description": "Seed cap for this provider, at least 1"
+                }
+              },
+              "required": ["id"]
+            }
+          }
+        },
+        "required": ["name"]
+      },
+      "annotations": {
+        "title": "Create inbox placement test",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "get_inbox_placement_test",
+      "title": "Inbox placement test result",
+      "description": "One inbox placement test: status, inbox/spam/missing counts and per-seed results.\nWhen to use: After create_inbox_placement_test and sending the email, or when the user asks about a test.\nParameters: testId — numeric test id.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "testId": {
+            "type": "string",
+            "description": "Test id from create_inbox_placement_test"
+          }
+        },
+        "required": ["testId"]
+      },
+      "annotations": {
+        "title": "Inbox placement test result",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_inbox_placement_tests",
+      "title": "List inbox placement tests",
+      "description": "The account's inbox placement tests, newest first.\nWhen to use: When the user asks about recent or running inbox placement tests.\nParameters: status (optional) — running or finished; createdAfter / createdBefore (optional) — YYYY-MM-DD; page (optional, from 1); pageSize (optional, 1-100, default 25).\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "status": {
+            "type": "string",
+            "enum": ["running", "finished"],
+            "description": "Only tests in this state"
+          },
+          "createdAfter": {
+            "type": "string",
+            "description": "ISO 8601 date or datetime; only tests created at or after it"
+          },
+          "createdBefore": {
+            "type": "string",
+            "description": "ISO 8601 date or datetime; only tests created at or before it"
+          },
+          "page": {
+            "type": "number",
+            "description": "Page number, from 1"
+          },
+          "pageSize": {
+            "type": "number",
+            "description": "Tests per page, 1 to 100 (sent as page_size)"
+          }
+        }
+      },
+      "annotations": {
+        "title": "List inbox placement tests",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "delete_inbox_placement_test",
+      "title": "Delete inbox placement test",
+      "description": "Delete a finished inbox placement test (running tests cannot be deleted).\nWhen to use: When the user explicitly wants a test removed.\nParameters: testId — numeric test id.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "testId": {
+            "type": "string",
+            "description": "Test id to delete"
+          }
+        },
+        "required": ["testId"]
+      },
+      "annotations": {
+        "title": "Delete inbox placement test",
+        "readOnlyHint": false,
+        "destructiveHint": true,
+        "idempotentHint": false,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_inbox_placement_webhook",
+      "title": "Inbox placement webhook",
+      "description": "The webhook URL finished inbox placement results are posted to (empty when none). No tool here changes it: the user changes or removes it in the ZeroBounce dashboard.\nWhen to use: When the user asks where test results are sent.\nCREDITS: Does not spend validation credits.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {}
+      },
+      "annotations": {
+        "title": "Inbox placement webhook",
+        "readOnlyHint": true,
+        "destructiveHint": false,
+        "idempotentHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "validate_sftpfile",
+      "title": "Validate an SFTP file",
+      "description": "Start a bulk validation of a file already in the SFTP/FTP storage connected to the ZeroBounce account.\nWhen to use: When the user's list is in their SFTP/FTP storage rather than uploaded here.\nParameters: fileName — the file's name in that storage; returnUrl — HTTPS URL notified when the job finishes (required by the API); hasHeaderRow (optional) — whether the first row is a header; removeDuplicates (optional).\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "description": "Path of the file on your configured SFTP/FTP server"
+          },
+          "returnUrl": {
+            "type": "string",
+            "description": "HTTPS callback URL notified when the job completes. Required: the API refuses a job without one. Only use trusted URLs you control; an attacker-controlled URL can receive bulk results."
+          },
+          "hasHeaderRow": {
+            "type": "boolean",
+            "description": "Whether the first row is a header row. Defaults to false."
+          },
+          "removeDuplicates": {
+            "type": "boolean",
+            "description": "Whether to drop duplicate rows before processing."
+          }
+        },
+        "required": ["fileName", "returnUrl"]
+      },
+      "annotations": {
+        "title": "Validate an SFTP file",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "score_sftpfile",
+      "title": "Score an SFTP file",
+      "description": "Start a bulk AI scoring of a file already in the SFTP/FTP storage connected to the ZeroBounce account.\nWhen to use: When the user's list is in their SFTP/FTP storage rather than uploaded here.\nParameters: fileName — the file's name in that storage; returnUrl — HTTPS URL notified when the job finishes (required by the API); hasHeaderRow (optional) — whether the first row is a header; removeDuplicates (optional).\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "description": "Path of the file on your configured SFTP/FTP server"
+          },
+          "returnUrl": {
+            "type": "string",
+            "description": "HTTPS callback URL notified when the job completes. Required: the API refuses a job without one. Only use trusted URLs you control; an attacker-controlled URL can receive bulk results."
+          },
+          "hasHeaderRow": {
+            "type": "boolean",
+            "description": "Whether the first row is a header row. Defaults to false."
+          },
+          "removeDuplicates": {
+            "type": "boolean",
+            "description": "Whether to drop duplicate rows before processing."
+          }
+        },
+        "required": ["fileName", "returnUrl"]
+      },
+      "annotations": {
+        "title": "Score an SFTP file",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "email_finder_sftpfile",
+      "title": "Find emails for an SFTP file",
+      "description": "Start a bulk email finder of a file already in the SFTP/FTP storage connected to the ZeroBounce account.\nWhen to use: When the user's list is in their SFTP/FTP storage rather than uploaded here.\nParameters: fileName — the file's name in that storage; returnUrl — HTTPS URL notified when the job finishes (required by the API); hasHeaderRow (optional) — whether the first row is a header; removeDuplicates (optional).\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "description": "Path of the file on your configured SFTP/FTP server"
+          },
+          "returnUrl": {
+            "type": "string",
+            "description": "HTTPS callback URL notified when the job completes. Required: the API refuses a job without one. Only use trusted URLs you control; an attacker-controlled URL can receive bulk results."
+          },
+          "hasHeaderRow": {
+            "type": "boolean",
+            "description": "Whether the first row is a header row. Defaults to false."
+          },
+          "removeDuplicates": {
+            "type": "boolean",
+            "description": "Whether to drop duplicate rows before processing."
+          }
+        },
+        "required": ["fileName", "returnUrl"]
+      },
+      "annotations": {
+        "title": "Find emails for an SFTP file",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "domain_search_sftpfile",
+      "title": "Search domains in an SFTP file",
+      "description": "Start a bulk domain search of a file already in the SFTP/FTP storage connected to the ZeroBounce account.\nWhen to use: When the user's list is in their SFTP/FTP storage rather than uploaded here.\nParameters: fileName — the file's name in that storage; returnUrl — HTTPS URL notified when the job finishes (required by the API); hasHeaderRow (optional) — whether the first row is a header; removeDuplicates (optional).\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.\nCREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileName": {
+            "type": "string",
+            "description": "Path of the file on your configured SFTP/FTP server"
+          },
+          "returnUrl": {
+            "type": "string",
+            "description": "HTTPS callback URL notified when the job completes. Required: the API refuses a job without one. Only use trusted URLs you control; an attacker-controlled URL can receive bulk results."
+          },
+          "hasHeaderRow": {
+            "type": "boolean",
+            "description": "Whether the first row is a header row. Defaults to false."
+          },
+          "removeDuplicates": {
+            "type": "boolean",
+            "description": "Whether to drop duplicate rows before processing."
+          }
+        },
+        "required": ["fileName", "returnUrl"]
+      },
+      "annotations": {
+        "title": "Search domains in an SFTP file",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    },
+    {
+      "name": "export_sftpfile",
+      "title": "Export results to SFTP",
+      "description": "Export a finished validation or scoring file back to the connected SFTP/FTP server.\nWhen to use: When the user wants results written to their SFTP/FTP server.\nParameters: fileId — the finished job's file id; exportPath (optional) — defaults to the path in the account's SFTP settings.\nWRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "fileId": {
+            "type": "string",
+            "description": "File ID of the completed bulk job"
+          },
+          "exportPath": {
+            "type": "string",
+            "description": "Destination path on the server. Optional: without it the export path configured on your ZeroBounce account is used."
+          }
+        },
+        "required": ["fileId"]
+      },
+      "annotations": {
+        "title": "Export results to SFTP",
+        "readOnlyHint": false,
+        "destructiveHint": false,
+        "idempotentHint": false,
+        "openWorldHint": true
+      }
+    }
+  ],
+  "version": "0.7.0"
+}

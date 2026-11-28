@@ -141,3 +141,16 @@ project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.ht
    (`.github/workflows/mcp-registry.yml`) with the same tag. It publishes the tag's `server.json`
    using the workflow's GitHub OIDC token: `io.github.zerobounce/*` names are refused to anyone
    but an org Owner from a laptop. A registry version cannot be changed once published.
+6. Publish the version to the LobeHub Marketplace (listing `zerobounce-zerobounce-mcp`) from
+   `lhm.plugin.json`, using the LobeHub Market CLI (`npx -y @lobehub/market-cli`, command `lhm`):
+   - Regenerate the manifest from the built server, so the tools, prompts and resources match:
+     `lhm plugin init --force --stdio "node dist/index.js --api-key=placeholder --warmup-api-key=placeholder"`.
+     The placeholder keys only make the server start and advertise all 75 tools (the 25 Warmup
+     tools need a Warmup key); no API call is made.
+   - `init` takes the name from `package.json` (`zerobounce-mcp`): set `"name"` back to
+     `ZeroBounce MCP Server` before publishing, or the listing is renamed.
+   - `lhm login`, then `lhm plugin update`. Only the LobeHub account that owns the listing can
+     update it; it was claimed with `lhm github connect` and `lhm plugin claim zerobounce-zerobounce-mcp`
+     (needs push access to this repository). Publishing needs a maintainer's explicit approval.
+   - Check `https://market.lobehub.com/api/v1/plugins/zerobounce-zerobounce-mcp`: `version` is
+     the new one. The lobehub.com page can show the previous version for a while.
