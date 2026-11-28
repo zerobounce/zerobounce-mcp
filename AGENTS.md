@@ -148,7 +148,9 @@ project adheres to [Semantic Versioning 2.0.0](https://semver.org/spec/v2.0.0.ht
      The placeholder keys only make the server start and advertise all 75 tools (the 25 Warmup
      tools need a Warmup key); no API call is made.
    - `init` takes the name from `package.json` (`zerobounce-mcp`): set `"name"` back to
-     `ZeroBounce MCP Server` before publishing, or the listing is renamed.
+     `ZeroBounce MCP Server` before publishing, or the listing is renamed. It also leaves out
+     `"cloudEndpoint": "https://mcp.zerobounce.net/mcp"`: add it back, or the listing loses its
+     hosted (HTTP) install option and shows the npm install only.
    - `lhm login`, then `lhm plugin update`. Only the LobeHub account that owns the listing can
      update it; it was claimed with `lhm github connect` and `lhm plugin claim zerobounce-zerobounce-mcp`
      (needs push access to this repository). Publishing needs a maintainer's explicit approval.
