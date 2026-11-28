@@ -5,6 +5,7 @@
 [![MCP](https://img.shields.io/badge/MCP-compatible-blue)](https://modelcontextprotocol.io/)
 [![MCP Badge](https://lobehub.com/badge/mcp/zerobounce-zerobounce-mcp)](https://lobehub.com/mcp/zerobounce-zerobounce-mcp)
 [![zerobounce/zerobounce-mcp MCP server](https://glama.ai/mcp/servers/zerobounce/zerobounce-mcp/badges/score.svg)](https://glama.ai/mcp/servers/zerobounce/zerobounce-mcp)
+[![ZeroBounce MCP connector](https://glama.ai/mcp/connectors/net.zerobounce/mcp/badges/score.svg)](https://glama.ai/mcp/connectors/net.zerobounce/mcp)
 
 Connect your AI assistant to your ZeroBounce account. The ZeroBounce
 [Model Context Protocol](https://modelcontextprotocol.io) server lets Claude, ChatGPT, Cursor,
