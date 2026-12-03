@@ -7,6 +7,8 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ## [Unreleased]
 
+## [0.8.0] - 2026-12-03
+
 ### Added
 
 - `validate` / `validate_email`: `awaitDomainInfo`, sent as `await=true|false` only when set. With `domainInfo` it waits for the domain checks (up to about 30 seconds longer), so `domain_website_exists` and `domain_registrant_company_name` come back filled in rather than `"unchecked"`. The result also carries `domain_detected_services` (`integrations` and `services`, each entry with `name`, `key` and `category`) when `domainInfo` is set.
@@ -460,7 +462,8 @@ hosted HTTP deployments.
 - Initial release: stdio MCP server with email validation, batch validation, credits and API
   usage, bulk validation and AI scoring files, email finder, domain search, and activity data tools.
 
-[Unreleased]: https://github.com/zerobounce/zerobounce-mcp/compare/v0.7.0...HEAD
+[Unreleased]: https://github.com/zerobounce/zerobounce-mcp/compare/v0.8.0...HEAD
+[0.8.0]: https://github.com/zerobounce/zerobounce-mcp/compare/v0.7.0...v0.8.0
 [0.7.0]: https://github.com/zerobounce/zerobounce-mcp/compare/v0.6.1...v0.7.0
 [0.6.1]: https://github.com/zerobounce/zerobounce-mcp/compare/v0.6.0...v0.6.1
 [0.6.0]: https://github.com/zerobounce/zerobounce-mcp/compare/v0.5.2...v0.6.0
