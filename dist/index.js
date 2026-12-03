@@ -41,7 +41,7 @@ var require_zeroBounceSDK = __commonJS({
       }, o: (e2, t2) => Object.prototype.hasOwnProperty.call(e2, t2) };
       let t = {};
       e.d(t, { default: () => it });
-      const n = { GetCreditsResponse: { Credits: "integerString" }, EmailValidationResult: { address: "string", status: "string", sub_status: "string", free_email: "boolean", did_you_mean: "string", account: "string", domain: "string", domain_age_days: "string", active_in_days: "string", active_first_seen: "string", smtp_provider: "string", catchall_domain: "boolean", mx_found: ["string", "boolean"], mx_record: "string", firstname: "string", lastname: "string", gender: "string", country: "string", region: "string", city: "string", zipcode: "string", processed_at: "string", domain_website_exists: "string", domain_registrant_company_name: "string", message: "string", Message: "string" }, ValidateBatchResponse: { email_batch: "EmailValidationResult[]", errors: "array" }, ApiUsageResponse: { total: "number", status_valid: "number", status_invalid: "number", status_catch_all: "number", status_do_not_mail: "number", status_spamtrap: "number", status_unknown: "number", sub_status_toxic: "number", sub_status_disposable: "number", sub_status_role_based: "number", sub_status_possible_trap: "number", sub_status_global_suppression: "number", sub_status_timeout_exceeded: "number", sub_status_mail_server_temporary_error: "number", sub_status_mail_server_did_not_respond: "number", sub_status_greylisted: "number", sub_status_antispam_system: "number", sub_status_does_not_accept_mail: "number", sub_status_exception_occurred: "number", sub_status_failed_syntax_check: "number", sub_status_mailbox_not_found: "number", sub_status_unroutable_ip_address: "number", sub_status_possible_typo: "number", sub_status_no_dns_entries: "number", sub_status_role_based_catch_all: "number", sub_status_mailbox_quota_exceeded: "number", sub_status_forcible_disconnect: "number", sub_status_failed_smtp_connection: "number", sub_status_accept_all: "number", sub_status_mx_forward: "number", sub_status_alternate: "number", sub_status_allowed: "number", sub_status_blocked: "number", sub_status_gold: "number", sub_status_role_based_accept_all: "number", start_date: "string", end_date: "string" }, EmailActivityResponse: { found: "boolean", active_in_days: "string" }, EmailScoringResult: { email: "string", score: "integer" }, EmailScoringError: { error: "string" }, BulkSendFileSuccessResponse: { success: "boolean", message: "string", file_name: "string", file_id: "string" }, BulkSendFileErrorResponse: { success: ["boolean", "string"], message: ["string", "string[]"] }, ValidationFileStatusResponse: { success: "boolean", file_id: "string", file_name: "string", upload_date: "string", file_status: "string", file_phase_2_status: "string", complete_percentage: "string", error_reason: "string", return_url: "string", message: "string" }, ScoringFileStatusResponse: { success: "boolean", file_id: "string", file_name: "string", upload_date: "string", file_status: "string", complete_percentage: "string", return_url: "string", message: "string" }, BulkFileDeletedResponse: { success: "boolean", message: "string", file_name: "string", file_id: "string" }, EmailFinderResponse: { email: "string", email_confidence: "string", domain: "string", company_name: "string", did_you_mean: "string", failure_reason: "string" }, DomainFormatResponse: { domain: "string", company_name: "string", format: "string", confidence: "string", did_you_mean: "string", failure_reason: "string", other_domain_formats: "array" }, ListEvaluatorSubmitResponse: { file_id: "string", message: "string", success: "boolean" }, ListEvaluatorResultResponse: { file_status: "string", success: "boolean", message: "string" }, FilterListItem: { rule: "string", target: "string", value: "string" }, FilterMessageResponse: { Message: "string", Error: "string" }, S3ListFileEntry: { name: "string", size: "number", last_modified: "string" }, S3BulkJobResponse: { success: "boolean", message: "string", file_id: "string", export_path: "string" }, InboxPlacementProvider: { id: "number", name: "string", location: "string", seedCount: "number", seedIds: "number[]" }, InboxPlacementProviderGroup: { items: "InboxPlacementProvider[]" }, InboxPlacementProvidersResponse: { emailProviders: "InboxPlacementProviderGroup", gatewayProviders: "InboxPlacementProviderGroup" }, InboxPlacementTestCreated: { id: "string", identifier: "string", testType: "string", emailAddressList: "string[]" }, InboxPlacementCounts: { inboxCount: "number", spamCount: "number", otherCount: "number", notDeliveredCount: "number", pendingCount: "number", percentages: "any" }, InboxPlacementTestResult: { inboxCount: "number", spamCount: "number", otherCount: "number", notDeliveredCount: "number", pendingCount: "number", percentages: "any", id: "string", testName: "string", testType: "string", identifier: "string", status: "string", counts: "InboxPlacementCounts", results: "any", seeds: "array" }, InboxPlacementTestDeleted: { id: "string", status: "string" }, InboxPlacementWebhookResponse: { webhookUrl: "string" } }, r = { GetCreditsResponse: ["Credits"], EmailValidationResult: ["address", "status"] }, i = "ZeroBounce returned a response field of an unexpected type for this call", s = (e2) => null !== e2 && "object" == typeof e2 && !Array.isArray(e2);
+      const n = { GetCreditsResponse: { Credits: "integerString" }, EmailValidationResult: { address: "string", status: "string", sub_status: "string", free_email: "boolean", did_you_mean: "string", account: "string", domain: "string", domain_age_days: "string", active_in_days: "string", active_first_seen: "string", smtp_provider: "string", catchall_domain: "boolean", mx_found: ["string", "boolean"], mx_record: "string", firstname: "string", lastname: "string", gender: "string", country: "string", region: "string", city: "string", zipcode: "string", processed_at: "string", domain_website_exists: "string", domain_registrant_company_name: "string", domain_detected_services: "DomainDetectedServices", message: "string", Message: "string" }, DomainDetectedServices: { integrations: "DetectedService[]", services: "DetectedService[]" }, DetectedService: { name: "string", key: "string", category: "string" }, ValidateBatchResponse: { email_batch: "EmailValidationResult[]", errors: "array" }, ApiUsageResponse: { total: "number", status_valid: "number", status_invalid: "number", status_catch_all: "number", status_do_not_mail: "number", status_spamtrap: "number", status_unknown: "number", sub_status_toxic: "number", sub_status_disposable: "number", sub_status_role_based: "number", sub_status_possible_trap: "number", sub_status_global_suppression: "number", sub_status_timeout_exceeded: "number", sub_status_mail_server_temporary_error: "number", sub_status_mail_server_did_not_respond: "number", sub_status_greylisted: "number", sub_status_antispam_system: "number", sub_status_does_not_accept_mail: "number", sub_status_exception_occurred: "number", sub_status_failed_syntax_check: "number", sub_status_mailbox_not_found: "number", sub_status_unroutable_ip_address: "number", sub_status_possible_typo: "number", sub_status_no_dns_entries: "number", sub_status_role_based_catch_all: "number", sub_status_mailbox_quota_exceeded: "number", sub_status_forcible_disconnect: "number", sub_status_failed_smtp_connection: "number", sub_status_accept_all: "number", sub_status_mx_forward: "number", sub_status_alternate: "number", sub_status_allowed: "number", sub_status_blocked: "number", sub_status_gold: "number", sub_status_role_based_accept_all: "number", start_date: "string", end_date: "string" }, EmailActivityResponse: { found: "boolean", active_in_days: "string" }, EmailScoringResult: { email: "string", score: "integer" }, EmailScoringError: { error: "string" }, BulkSendFileSuccessResponse: { success: "boolean", message: "string", file_name: "string", file_id: "string" }, BulkSendFileErrorResponse: { success: ["boolean", "string"], message: ["string", "string[]"] }, ValidationFileStatusResponse: { success: "boolean", file_id: "string", file_name: "string", upload_date: "string", file_status: "string", file_phase_2_status: "string", complete_percentage: "string", error_reason: "string", return_url: "string", message: "string" }, ScoringFileStatusResponse: { success: "boolean", file_id: "string", file_name: "string", upload_date: "string", file_status: "string", complete_percentage: "string", return_url: "string", message: "string" }, BulkFileDeletedResponse: { success: "boolean", message: "string", file_name: "string", file_id: "string" }, EmailFinderResponse: { email: "string", email_confidence: "string", domain: "string", company_name: "string", did_you_mean: "string", failure_reason: "string" }, DomainFormatResponse: { domain: "string", company_name: "string", format: "string", confidence: "string", did_you_mean: "string", failure_reason: "string", other_domain_formats: "array" }, ListEvaluatorSubmitResponse: { file_id: "string", message: "string", success: "boolean" }, ListEvaluatorResultResponse: { file_status: "string", success: "boolean", message: "string" }, FilterListItem: { rule: "string", target: "string", value: "string" }, FilterMessageResponse: { Message: "string", Error: "string" }, S3ListFileEntry: { name: "string", size: "number", last_modified: "string" }, S3BulkJobResponse: { success: "boolean", message: "string", file_id: "string", export_path: "string" }, InboxPlacementProvider: { id: "number", name: "string", location: "string", seedCount: "number", seedIds: "number[]" }, InboxPlacementProviderGroup: { items: "InboxPlacementProvider[]" }, InboxPlacementProvidersResponse: { emailProviders: "InboxPlacementProviderGroup", gatewayProviders: "InboxPlacementProviderGroup" }, InboxPlacementTestCreated: { id: "string", identifier: "string", testType: "string", emailAddressList: "string[]" }, InboxPlacementCounts: { inboxCount: "number", spamCount: "number", otherCount: "number", notDeliveredCount: "number", pendingCount: "number", percentages: "any" }, InboxPlacementTestResult: { inboxCount: "number", spamCount: "number", otherCount: "number", notDeliveredCount: "number", pendingCount: "number", percentages: "any", id: "string", testName: "string", testType: "string", identifier: "string", status: "string", counts: "InboxPlacementCounts", results: "any", seeds: "array" }, InboxPlacementTestDeleted: { id: "string", status: "string" }, InboxPlacementWebhookResponse: { webhookUrl: "string" } }, r = { GetCreditsResponse: ["Credits"], EmailValidationResult: ["address", "status"] }, i = "ZeroBounce returned a response field of an unexpected type for this call", s = (e2) => null !== e2 && "object" == typeof e2 && !Array.isArray(e2);
       function a(e2, t2, i2) {
         for (const n2 of t2) {
           if ("any" === n2) return null;
@@ -327,7 +327,7 @@ var require_zeroBounceSDK = __commonJS({
         const s2 = i2.map((e3, t3) => 775 === e3.codePointAt(0) && t3 > 0 && "i" === i2[t3 - 1]);
         return { folded: i2, droppable: s2 };
       }
-      function I(e2) {
+      function D(e2) {
         if (/^[\x00-\x7F]*$/.test(e2)) {
           const t3 = [...e2].map((e3) => e3.toLowerCase()), n3 = t3.map((e3, t4) => t4), r3 = n3.map((e3) => e3 + 1);
           return { scalars: t3, starts: n3, ends: r3, droppable: t3.map(() => false) };
@@ -341,14 +341,14 @@ var require_zeroBounceSDK = __commonJS({
         }
         return { scalars: t2, starts: n2, ends: r2, droppable: i2 };
       }
-      function C(e2) {
+      function I(e2) {
         return /\p{M}/u.test(e2);
       }
-      function x(e2, t2) {
+      function C(e2, t2) {
         const n2 = t2.scalars;
         if (!e2.length || n2.length < e2.length) return [];
         let r2 = e2.length - 1;
-        for (; r2 >= 0 && C(e2[r2]); ) r2 -= 1;
+        for (; r2 >= 0 && I(e2[r2]); ) r2 -= 1;
         const i2 = [];
         for (let s2 = 0; s2 < n2.length; s2 += 1) {
           if (n2[s2] !== e2[0]) continue;
@@ -385,15 +385,15 @@ var require_zeroBounceSDK = __commonJS({
         }
         return i2;
       }
-      function D(e2) {
+      function x(e2) {
         let t2 = [];
         for (const n2 of [...String(e2).normalize("NFD")]) t2.push(...O(n2));
         return t2 = [...t2.join("").normalize("NFD")], t2.filter((e3, n2) => !(775 === e3.codePointAt(0) && n2 > 0 && "i" === t2[n2 - 1])).join("");
       }
       function $(e2, t2) {
-        const n2 = D(e2);
+        const n2 = x(e2);
         return t2.filter(Boolean).some((e3) => {
-          const t3 = D(String(e3));
+          const t3 = x(String(e3));
           return t3.length > 0 && n2.includes(t3);
         });
       }
@@ -469,12 +469,12 @@ var require_zeroBounceSDK = __commonJS({
           const n3 = [];
           for (const e4 of t3) e4 && n3.push(String(e4), ...E(String(e4)));
           const r2 = [...new Set(n3.map((e4) => (function(e5) {
-            const t4 = I(e5);
+            const t4 = D(e5);
             return t4.scalars.filter((e6, n4) => !t4.droppable[n4]).join("");
           })(e4)).filter(Boolean))].map((e4) => [...e4]);
           if (!r2.length || !e3) return e3;
-          const i2 = I(e3), s2 = [];
-          for (const t4 of r2) for (const [n4, r3] of x(t4, i2)) {
+          const i2 = D(e3), s2 = [];
+          for (const t4 of r2) for (const [n4, r3] of C(t4, i2)) {
             const t5 = e3.slice(n4, r3);
             t5.includes("%") || t5.includes("\\") || t5.includes("&") || s2.push([n4, r3]);
           }
@@ -874,7 +874,7 @@ var require_zeroBounceSDK = __commonJS({
           r3 && r3("ZeroBounce: a regional base URL is set, but this request goes to bulkapi.zerobounce.net. ZeroBounce documents no regional bulk host.");
         })(P2, S2, L2);
         const O2 = { ...c };
-        let j2, I2;
+        let j2, D2;
         null != n2 && (O2["Content-Type"] = "application/json"), R2 && (O2.Authorization = `Bearer ${R2}`), v2 && Object.assign(O2, v2);
         try {
           j2 = await fetch(P2, { method: e2, headers: O2, body: null != n2 ? JSON.stringify(n2) : t2, signal: Z(), redirect: "manual" });
@@ -883,7 +883,7 @@ var require_zeroBounceSDK = __commonJS({
         }
         Re(j2);
         try {
-          I2 = y2 ? await Se(j2) : await be(j2);
+          D2 = y2 ? await Se(j2) : await be(j2);
         } catch (e3) {
           throw pe(e3, E2);
         }
@@ -907,52 +907,52 @@ var require_zeroBounceSDK = __commonJS({
                 }, 0), t4;
               }
             })(new Blob([e3], { type: "text/csv" }), `result-${o2}${n3 ? "-scoring" : ""}.csv`);
-          })(I2, j2, b2, r2 && null != r2.file_id ? r2.file_id : "download");
+          })(D2, j2, b2, r2 && null != r2.file_id ? r2.file_id : "download");
         } catch (e3) {
           if (e3 instanceof d) throw f(N(e3.message, E2), e3.statusCode);
           throw e3;
         }
-        const C2 = K(j2);
-        if (B2 && C2 >= 200 && C2 < 300 && "" === String(I2)) return {};
-        const x2 = G(j2);
-        if (Q(I2) || x2.includes("text/html") || C2 >= 400 || !String(I2).trim()) throw f(N(de(I2, C2), E2), C2);
-        let D2;
+        const I2 = K(j2);
+        if (B2 && I2 >= 200 && I2 < 300 && "" === String(D2)) return {};
+        const C2 = G(j2);
+        if (Q(D2) || C2.includes("text/html") || I2 >= 400 || !String(D2).trim()) throw f(N(de(D2, I2), E2), I2);
+        let x2;
         try {
-          D2 = M(I2);
+          x2 = M(D2);
         } catch (e3) {
-          if (e3 instanceof d) throw f(e3.message, C2);
-          throw f(N(de(I2, C2), E2), C2);
+          if (e3 instanceof d) throw f(e3.message, I2);
+          throw f(N(de(D2, I2), E2), I2);
         }
-        const $2 = ie(I2), z2 = le(D2, $2);
-        if (z2) throw f(N(z2, E2), C2);
-        const H2 = null != F2 && [].concat(F2).includes("EmailValidationResult") && null !== D2 && "object" == typeof D2 && !Array.isArray(D2) && (function(e3) {
+        const $2 = ie(D2), z2 = le(x2, $2);
+        if (z2) throw f(N(z2, E2), I2);
+        const H2 = null != F2 && [].concat(F2).includes("EmailValidationResult") && null !== x2 && "object" == typeof x2 && !Array.isArray(x2) && (function(e3) {
           const t3 = Object.keys(e3);
           return 1 === t3.length && "Message" === t3[0] && "string" == typeof e3.Message && "" !== e3.Message.trim();
-        })(D2);
-        if ("false" === $2) throw f(N(de(I2, C2), E2), C2);
+        })(x2);
+        if ("false" === $2) throw f(N(de(D2, I2), E2), I2);
         if (!(function(e3, t3) {
           const n3 = Array.isArray(e3);
           return "json" === t3 || ("array" === t3 ? n3 : "objectOrArray" === t3 && n3 || null !== e3 && "object" == typeof e3 && !n3);
-        })(D2, k2)) throw f("ZeroBounce returned JSON of an unexpected shape for this call.", C2);
-        const Y2 = null !== D2 && "object" == typeof D2 && Object.keys(D2).some((e3) => ue.has(e3)), X2 = () => null != F2 && !H2 && ce(D2, F2, $2);
-        if ("notflag" === $2 && Y2 && !U2 && X2()) throw f(N(de(I2, C2), E2), C2);
-        if (T2 && Y2 && X2()) throw f(N(de(I2, C2), E2), C2);
+        })(x2, k2)) throw f("ZeroBounce returned JSON of an unexpected shape for this call.", I2);
+        const Y2 = null !== x2 && "object" == typeof x2 && Object.keys(x2).some((e3) => ue.has(e3)), X2 = () => null != F2 && !H2 && ce(x2, F2, $2);
+        if ("notflag" === $2 && Y2 && !U2 && X2()) throw f(N(de(D2, I2), E2), I2);
+        if (T2 && Y2 && X2()) throw f(N(de(D2, I2), E2), I2);
         if (null != F2) {
-          D2 = (function(e4) {
+          x2 = (function(e4) {
             if (!e4 || "object" != typeof e4 || Array.isArray(e4)) return e4;
             if (!Object.prototype.hasOwnProperty.call(e4, "success")) return e4;
             const t3 = e4.success;
             return true === t3 || !ne(t3) || re(t3) ? e4 : { ...e4, success: true };
-          })(D2), D2 = (function(e4, t3) {
+          })(x2), x2 = (function(e4, t3) {
             return s(e4) && Array.isArray(e4.message) && e4.message.every((e5) => "string" == typeof e5) && [].concat(t3 ?? []).some((e5) => o.includes(e5)) ? (e4.message = e4.message.join("\n"), e4) : e4;
-          })(D2, F2);
+          })(x2, F2);
           const e3 = (function(e4, t3) {
             return a(e4, [].concat(t3), "");
-          })(D2, F2);
-          if (null !== e3) throw f(e3 ? `${i} (${e3}).` : `${i}.`, C2);
+          })(x2, F2);
+          if (null !== e3) throw f(e3 ? `${i} (${e3}).` : `${i}.`, I2);
         }
-        if (!U2 && X2()) throw f(N(de(I2, C2), E2), C2);
-        if (A2 && D2 && "object" == typeof D2 && !Array.isArray(D2) && !(function(e3) {
+        if (!U2 && X2()) throw f(N(de(D2, I2), E2), I2);
+        if (A2 && x2 && "object" == typeof x2 && !Array.isArray(x2) && !(function(e3) {
           if (!e3 || "object" != typeof e3 || Array.isArray(e3)) return false;
           if (Object.prototype.hasOwnProperty.call(e3, "success")) {
             const t3 = e3.success;
@@ -964,8 +964,8 @@ var require_zeroBounceSDK = __commonJS({
             if (null != n3 && ("string" != typeof n3 || "" !== n3.trim())) return true;
           }
           return false;
-        })(D2)) throw f(N(de(I2, C2), E2), C2);
-        return D2;
+        })(x2)) throw f(N(de(D2, I2), E2), I2);
+        return x2;
       }
       function Ee() {
         throw new Error("ZeroBounce: Call init function first with a valid api key.");
@@ -992,7 +992,7 @@ var require_zeroBounceSDK = __commonJS({
       function je(e2) {
         return e2 instanceof Date && !Number.isNaN(e2.getTime()) ? e2.toISOString().slice(0, 10) : e2;
       }
-      const Ie = ["EmailScoringResult", "EmailScoringError"], Ce = ["BulkSendFileSuccessResponse", "BulkSendFileErrorResponse"], xe = ["FilterListItem[]", "FilterMessageResponse"], De = ["allow", "block"], $e = ["email", "domain", "mx", "tld"];
+      const De = ["EmailScoringResult", "EmailScoringError"], Ie = ["BulkSendFileSuccessResponse", "BulkSendFileErrorResponse"], Ce = ["FilterListItem[]", "FilterMessageResponse"], xe = ["allow", "block"], $e = ["email", "domain", "mx", "tld"];
       function ze(e2) {
         return "number" == typeof e2 ? Number.isInteger(e2) ? e2 : null : "string" == typeof e2 && /^[0-9]{1,9}$/.test(e2) ? Number(e2) : null;
       }
@@ -1026,14 +1026,14 @@ var require_zeroBounceSDK = __commonJS({
         async validateEmail(e2, t2 = null) {
           if (!this._initialized) return void Ee();
           if (ke(e2)) return void Le("Email");
-          let n2, r2, i2, s2, a2, o2, l2;
-          if ("string" == typeof t2 ? n2 = t2 : t2 && "object" == typeof t2 && (n2 = t2.ip_address, r2 = t2.timeout, i2 = t2.activityData, s2 = t2.verifyPlus, a2 = t2.domainInfo, o2 = t2.greylistProcessing, l2 = t2.callbackUrl), null != r2 && (r2 = ze(r2), null == r2 || r2 < 3 || r2 > 60)) return void Ue("timeout", "Must be a whole number between 3 and 60 seconds.");
-          const u2 = {};
-          if (null != i2 && (u2.activity_data = Pe(i2, "activityData")), null != s2 && (u2.verify_plus = Pe(s2, "verifyPlus")), null != a2 && (u2.domain_info = Pe(a2, "domainInfo")), null != o2 && (u2.greylist_processing = Pe(o2, "greylistProcessing")), null != l2 && "true" !== u2.greylist_processing) return void Ue("callbackUrl", "Requires greylistProcessing: true.");
-          if (null != l2 && "" === String(l2).trim()) return void Le("callbackUrl");
-          const c2 = { api_key: this.#e, email: e2 };
-          return null != n2 && (c2.ip_address = n2), null != r2 && (c2.timeout = r2), Object.assign(c2, u2), null != l2 && (c2.callback_url = l2), (d2 = t2 && "object" == typeof t2 && "POST" === t2.method ? await ve({ requestType: "POST", path: "/validate", fields: "EmailValidationResult", body: new URLSearchParams(c2), params: {}, apiBaseURL: this._api_base_url }) : await ve({ requestType: "GET", params: c2, path: "/validate", apiBaseURL: this._api_base_url, fields: "EmailValidationResult" })) && "object" == typeof d2 && !Array.isArray(d2) && void 0 === d2.message && "string" == typeof d2.Message && (d2.message = d2.Message), d2;
-          var d2;
+          let n2, r2, i2, s2, a2, o2, l2, u2;
+          if ("string" == typeof t2 ? n2 = t2 : t2 && "object" == typeof t2 && (n2 = t2.ip_address, r2 = t2.timeout, i2 = t2.activityData, s2 = t2.verifyPlus, a2 = t2.domainInfo, o2 = t2.awaitDomainInfo, l2 = t2.greylistProcessing, u2 = t2.callbackUrl), null != r2 && (r2 = ze(r2), null == r2 || r2 < 3 || r2 > 60)) return void Ue("timeout", "Must be a whole number between 3 and 60 seconds.");
+          const c2 = {};
+          if (null != i2 && (c2.activity_data = Pe(i2, "activityData")), null != s2 && (c2.verify_plus = Pe(s2, "verifyPlus")), null != a2 && (c2.domain_info = Pe(a2, "domainInfo")), null != o2 && (c2.await = Pe(o2, "awaitDomainInfo")), null != l2 && (c2.greylist_processing = Pe(l2, "greylistProcessing")), null != u2 && "true" !== c2.greylist_processing) return void Ue("callbackUrl", "Requires greylistProcessing: true.");
+          if (null != u2 && "" === String(u2).trim()) return void Le("callbackUrl");
+          const d2 = { api_key: this.#e, email: e2 };
+          return null != n2 && (d2.ip_address = n2), null != r2 && (d2.timeout = r2), Object.assign(d2, c2), null != u2 && (d2.callback_url = u2), (f2 = t2 && "object" == typeof t2 && "POST" === t2.method ? await ve({ requestType: "POST", path: "/validate", fields: "EmailValidationResult", body: new URLSearchParams(d2), params: {}, apiBaseURL: this._api_base_url }) : await ve({ requestType: "GET", params: d2, path: "/validate", apiBaseURL: this._api_base_url, fields: "EmailValidationResult" })) && "object" == typeof f2 && !Array.isArray(f2) && void 0 === f2.message && "string" == typeof f2.Message && (f2.message = f2.Message), f2;
+          var f2;
         }
         async getApiUsage(e2, t2) {
           if (this._initialized) if (ke(e2)) Le("Start date", "Format: YYYY-MM-DD");
@@ -1061,14 +1061,14 @@ var require_zeroBounceSDK = __commonJS({
           if (!this._initialized) return void Ee();
           if (ke(e2)) return void Le("Email");
           const n2 = { api_key: this.#e, email: e2 };
-          return ve(t2 && "object" == typeof t2 && "POST" === t2.method ? { requestType: "POST", path: "/scoring", fields: Ie, body: new URLSearchParams(n2), params: {}, apiBaseURL: this._api_base_url } : { requestType: "GET", params: n2, path: "/scoring", fields: Ie, apiBaseURL: this._api_base_url });
+          return ve(t2 && "object" == typeof t2 && "POST" === t2.method ? { requestType: "POST", path: "/scoring", fields: De, body: new URLSearchParams(n2), params: {}, apiBaseURL: this._api_base_url } : { requestType: "GET", params: n2, path: "/scoring", fields: De, apiBaseURL: this._api_base_url });
         }
         async sendFile({ file: e2, email_address_column: t2, first_name_column: n2 = false, return_url: r2 = false, last_name_column: i2 = false, gender_column: s2 = false, ip_address_column: a2 = false, has_header_row: o2 = false, remove_duplicate: l2 = false, allowPhase2: u2 = null }) {
           if (!this._initialized) return void Ee();
           if (!e2) return void Le("file");
           if (ke(t2)) return void Le("email_address_column");
           const c2 = new FormData();
-          return r2 && c2.append("return_url", r2), n2 && c2.append("first_name_column", n2), i2 && c2.append("last_name_column", i2), s2 && c2.append("gender_column", s2), a2 && c2.append("ip_address_column", a2), c2.append("email_address_column", t2), c2.append("file", ..._e(e2)), c2.append("has_header_row", Pe(o2, "has_header_row", false)), c2.append("remove_duplicate", Pe(l2, "remove_duplicate", false)), c2.append("api_key", this.#e), null != u2 && c2.append("allow_phase_2", Pe(u2, "allowPhase2")), ve({ requestType: "POST", path: "/sendfile", fields: Ce, body: c2, batch: true, bulkURLs: this._bulk_urls, apiBaseURL: this._api_base_url });
+          return r2 && c2.append("return_url", r2), n2 && c2.append("first_name_column", n2), i2 && c2.append("last_name_column", i2), s2 && c2.append("gender_column", s2), a2 && c2.append("ip_address_column", a2), c2.append("email_address_column", t2), c2.append("file", ..._e(e2)), c2.append("has_header_row", Pe(o2, "has_header_row", false)), c2.append("remove_duplicate", Pe(l2, "remove_duplicate", false)), c2.append("api_key", this.#e), null != u2 && c2.append("allow_phase_2", Pe(u2, "allowPhase2")), ve({ requestType: "POST", path: "/sendfile", fields: Ie, body: c2, batch: true, bulkURLs: this._bulk_urls, apiBaseURL: this._api_base_url });
         }
         async sendFileStream(e2, t2, { email_address_column: n2, first_name_column: r2 = false, return_url: i2 = false, last_name_column: s2 = false, gender_column: a2 = false, ip_address_column: o2 = false, has_header_row: l2 = false, remove_duplicate: u2 = false, allowPhase2: c2 = null } = {}) {
           if (!this._initialized) return void Ee();
@@ -1076,14 +1076,14 @@ var require_zeroBounceSDK = __commonJS({
           if (ke(t2)) return void Le("fileName");
           if (ke(n2)) return void Le("email_address_column");
           const d2 = new FormData();
-          return i2 && d2.append("return_url", i2), r2 && d2.append("first_name_column", r2), s2 && d2.append("last_name_column", s2), a2 && d2.append("gender_column", a2), o2 && d2.append("ip_address_column", o2), d2.append("email_address_column", n2), d2.append("file", ..._e(e2, t2, "fileStreamOrBlob")), d2.append("has_header_row", Pe(l2, "has_header_row", false)), d2.append("remove_duplicate", Pe(u2, "remove_duplicate", false)), d2.append("api_key", this.#e), null != c2 && d2.append("allow_phase_2", Pe(c2, "allowPhase2")), ve({ requestType: "POST", path: "/sendfile", fields: Ce, body: d2, batch: true, bulkURLs: this._bulk_urls, apiBaseURL: this._api_base_url });
+          return i2 && d2.append("return_url", i2), r2 && d2.append("first_name_column", r2), s2 && d2.append("last_name_column", s2), a2 && d2.append("gender_column", a2), o2 && d2.append("ip_address_column", o2), d2.append("email_address_column", n2), d2.append("file", ..._e(e2, t2, "fileStreamOrBlob")), d2.append("has_header_row", Pe(l2, "has_header_row", false)), d2.append("remove_duplicate", Pe(u2, "remove_duplicate", false)), d2.append("api_key", this.#e), null != c2 && d2.append("allow_phase_2", Pe(c2, "allowPhase2")), ve({ requestType: "POST", path: "/sendfile", fields: Ie, body: d2, batch: true, bulkURLs: this._bulk_urls, apiBaseURL: this._api_base_url });
         }
         async sendScoringFile({ file: e2, email_address_column: t2, return_url: n2 = false, has_header_row: r2 = false, remove_duplicate: i2 = false }) {
           if (!this._initialized) return void Ee();
           if (!e2) return void Le("file: File");
           if (ke(t2)) return void Le("email_address_column: number");
           const s2 = new FormData();
-          return n2 && s2.append("return_url", n2), s2.append("file", ..._e(e2)), s2.append("email_address_column", t2), s2.append("has_header_row", Pe(r2, "has_header_row", false)), s2.append("api_key", this.#e), s2.append("remove_duplicate", Pe(i2, "remove_duplicate", false)), ve({ requestType: "POST", path: "/scoring/sendfile", fields: Ce, body: s2, batch: true, bulkURLs: this._bulk_urls, apiBaseURL: this._api_base_url });
+          return n2 && s2.append("return_url", n2), s2.append("file", ..._e(e2)), s2.append("email_address_column", t2), s2.append("has_header_row", Pe(r2, "has_header_row", false)), s2.append("api_key", this.#e), s2.append("remove_duplicate", Pe(i2, "remove_duplicate", false)), ve({ requestType: "POST", path: "/scoring/sendfile", fields: Ie, body: s2, batch: true, bulkURLs: this._bulk_urls, apiBaseURL: this._api_base_url });
         }
         async sendScoringFileStream(e2, t2, { email_address_column: n2, return_url: r2 = false, has_header_row: i2 = false, remove_duplicate: s2 = false } = {}) {
           if (!this._initialized) return void Ee();
@@ -1091,7 +1091,7 @@ var require_zeroBounceSDK = __commonJS({
           if (ke(t2)) return void Le("fileName");
           if (ke(n2)) return void Le("email_address_column");
           const a2 = new FormData();
-          return r2 && a2.append("return_url", r2), a2.append("file", ..._e(e2, t2, "fileStreamOrBlob")), a2.append("email_address_column", n2), a2.append("has_header_row", Pe(i2, "has_header_row", false)), a2.append("api_key", this.#e), a2.append("remove_duplicate", Pe(s2, "remove_duplicate", false)), ve({ requestType: "POST", path: "/scoring/sendfile", fields: Ce, body: a2, batch: true, bulkURLs: this._bulk_urls, apiBaseURL: this._api_base_url });
+          return r2 && a2.append("return_url", r2), a2.append("file", ..._e(e2, t2, "fileStreamOrBlob")), a2.append("email_address_column", n2), a2.append("has_header_row", Pe(i2, "has_header_row", false)), a2.append("api_key", this.#e), a2.append("remove_duplicate", Pe(s2, "remove_duplicate", false)), ve({ requestType: "POST", path: "/scoring/sendfile", fields: Ie, body: a2, batch: true, bulkURLs: this._bulk_urls, apiBaseURL: this._api_base_url });
         }
         async _getStatusUtil(e2, t2, { bulkRoot: n2 = false, baseURL: r2 = null, fields: i2 = "ValidationFileStatusResponse" } = {}) {
           if (this._initialized) {
@@ -1130,7 +1130,7 @@ var require_zeroBounceSDK = __commonJS({
         async _sendBulkRootMultipartFile(e2, { file: t2, fileName: n2 = null, fields: r2 = {}, baseURL: i2 = null }) {
           const s2 = new FormData();
           for (const [e3, t3] of Object.entries(r2)) null != t3 && s2.append(e3, "boolean" == typeof t3 ? Fe(t3) : t3);
-          return s2.append("file", ..._e(t2, n2)), s2.append("api_key", this.#e), ve({ requestType: "POST", path: e2, fields: Ce, body: s2, batch: true, bulkURLs: this._bulk_urls, bulkBase: "root", apiBaseURL: this._api_base_url, baseURL: i2 });
+          return s2.append("file", ..._e(t2, n2)), s2.append("api_key", this.#e), ve({ requestType: "POST", path: e2, fields: Ie, body: s2, batch: true, bulkURLs: this._bulk_urls, bulkBase: "root", apiBaseURL: this._api_base_url, baseURL: i2 });
         }
         async deleteFile(e2) {
           return this._deleteFileUtil(e2, "/deletefile");
@@ -1222,7 +1222,7 @@ var require_zeroBounceSDK = __commonJS({
         async addFilter({ rule: e2, target: t2, value: n2 }) {
           if (!this._initialized) return void Ee();
           if (ke(e2)) return void Le("rule");
-          if (!De.includes(e2)) return void Ue("rule", `Must be one of ${De.join(", ")}.`);
+          if (!xe.includes(e2)) return void Ue("rule", `Must be one of ${xe.join(", ")}.`);
           if (ke(t2)) return void Le("target");
           if (!$e.includes(t2)) return void Ue("target", `Must be one of ${$e.join(", ")}.`);
           if (ke(n2)) return void Le("value");
@@ -1232,12 +1232,12 @@ var require_zeroBounceSDK = __commonJS({
         async listFilters(e2 = null) {
           if (!this._initialized) return void Ee();
           const t2 = { api_key: this.#e };
-          return ve(e2 && "object" == typeof e2 && "POST" === e2.method ? { requestType: "POST", path: "/filters/list", fields: xe, body: new URLSearchParams(t2), params: {}, apiBaseURL: this._api_base_url, shape: "objectOrArray", messageOnlyExempt: true } : { requestType: "GET", params: t2, path: "/filters/list", fields: xe, apiBaseURL: this._api_base_url, shape: "objectOrArray", messageOnlyExempt: true });
+          return ve(e2 && "object" == typeof e2 && "POST" === e2.method ? { requestType: "POST", path: "/filters/list", fields: Ce, body: new URLSearchParams(t2), params: {}, apiBaseURL: this._api_base_url, shape: "objectOrArray", messageOnlyExempt: true } : { requestType: "GET", params: t2, path: "/filters/list", fields: Ce, apiBaseURL: this._api_base_url, shape: "objectOrArray", messageOnlyExempt: true });
         }
         async deleteFilter({ rule: e2, target: t2, value: n2 }) {
           if (!this._initialized) return void Ee();
           if (ke(e2)) return void Le("rule");
-          if (!De.includes(e2)) return void Ue("rule", `Must be one of ${De.join(", ")}.`);
+          if (!xe.includes(e2)) return void Ue("rule", `Must be one of ${xe.join(", ")}.`);
           if (ke(t2)) return void Le("target");
           if (!$e.includes(t2)) return void Ue("target", `Must be one of ${$e.join(", ")}.`);
           if (ke(n2)) return void Le("value");
@@ -2718,13 +2718,14 @@ var ZeroBounceClient = class {
    * Validate a single email address
    */
   async validateEmail(email, options) {
-    const hasExtended = options && (options.timeout != null || options.activityData != null || options.verifyPlus != null || options.domainInfo != null || options.usePost);
+    const hasExtended = options && (options.timeout != null || options.activityData != null || options.verifyPlus != null || options.domainInfo != null || options.awaitDomainInfo != null || options.usePost);
     const sdkArg = hasExtended ? {
       ip_address: options?.ipAddress,
       timeout: options?.timeout,
       activityData: options?.activityData,
       verifyPlus: options?.verifyPlus,
       domainInfo: options?.domainInfo,
+      awaitDomainInfo: options?.awaitDomainInfo,
       ...options?.usePost ? { method: "POST" } : {}
     } : options?.ipAddress ?? null;
     const result = await this.sdk.validateEmail(email, sdkArg);
@@ -3220,7 +3221,7 @@ var READ_ONLY_CREDITS = "CREDITS: Does not spend validation credits.";
 var WARMUP_READ_CREDITS = "CREDITS: Does not spend validation credits (Warmup API).";
 var CREDIT_WARNING = "CREDITS: Each successful call spends ZeroBounce account credits. Confirm with the user before calling unless they explicitly asked for validation, enrichment, or activity data.";
 var WRITE_WARNING = "WRITE: Changes ZeroBounce account data (uploads, deletes, filters, tests, batch validation, warmup settings). Confirm with the user before calling.";
-var VALIDATE_OPTIONS = "ipAddress (optional) \u2014 subscriber IP if known; timeout (optional, 3-60) \u2014 seconds ZeroBounce may spend before answering unknown; activityData (optional) \u2014 include activity data; verifyPlus (optional) \u2014 deeper verification where available; domainInfo (optional) \u2014 website availability and WHOIS registrant for the domain; usePost (optional) \u2014 send as POST.";
+var VALIDATE_OPTIONS = "ipAddress (optional) \u2014 subscriber IP if known; timeout (optional, 3-60) \u2014 seconds ZeroBounce may spend before answering unknown; activityData (optional) \u2014 include activity data; verifyPlus (optional) \u2014 deeper verification where available; domainInfo (optional) \u2014 website availability, WHOIS registrant and detected services for the domain; awaitDomainInfo (optional, with domainInfo) \u2014 wait for the domain checks, up to about 30 seconds longer; usePost (optional) \u2014 send as POST.";
 var SEND_FILE_COMMON = "fileContent \u2014 CSV text; fileName \u2014 e.g. list.csv; hasHeaderRow (optional)";
 function cloudJob(action, source) {
   const storage = source === "S3" ? "Amazon S3 storage" : "SFTP/FTP storage";
@@ -3954,7 +3955,11 @@ var validateEmailTool = {
         },
         domainInfo: {
           type: "boolean",
-          description: "Add domain_website_exists and domain_registrant_company_name (WHOIS) for the domain"
+          description: "Add domain_website_exists, domain_registrant_company_name (WHOIS) and domain_detected_services for the domain"
+        },
+        awaitDomainInfo: {
+          type: "boolean",
+          description: 'With domainInfo: wait for the domain checks so the domain fields come back filled in rather than "unchecked" (can add up to about 30 seconds)'
         },
         usePost: {
           type: "boolean",
@@ -3973,6 +3978,7 @@ var validateEmailTool = {
       const activityData = optionalBoolean(args.activityData, "activityData");
       const verifyPlus = optionalBoolean(args.verifyPlus, "verifyPlus");
       const domainInfo = optionalBoolean(args.domainInfo, "domainInfo");
+      const awaitDomainInfo = optionalBoolean(args.awaitDomainInfo, "awaitDomainInfo");
       const usePost = optionalBoolean(args.usePost, "usePost") ?? false;
       const result = await client.validateEmail(email, {
         ipAddress,
@@ -3980,6 +3986,7 @@ var validateEmailTool = {
         activityData,
         verifyPlus,
         domainInfo,
+        awaitDomainInfo,
         usePost
       });
       return createSuccessResponse(result);

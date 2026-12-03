@@ -45,7 +45,12 @@ export const validateEmailTool: ToolHandler = {
         domainInfo: {
           type: 'boolean',
           description:
-            'Add domain_website_exists and domain_registrant_company_name (WHOIS) for the domain',
+            'Add domain_website_exists, domain_registrant_company_name (WHOIS) and domain_detected_services for the domain',
+        },
+        awaitDomainInfo: {
+          type: 'boolean',
+          description:
+            'With domainInfo: wait for the domain checks so the domain fields come back filled in rather than "unchecked" (can add up to about 30 seconds)',
         },
         usePost: {
           type: 'boolean',
@@ -64,6 +69,7 @@ export const validateEmailTool: ToolHandler = {
       const activityData = optionalBoolean(args.activityData, 'activityData');
       const verifyPlus = optionalBoolean(args.verifyPlus, 'verifyPlus');
       const domainInfo = optionalBoolean(args.domainInfo, 'domainInfo');
+      const awaitDomainInfo = optionalBoolean(args.awaitDomainInfo, 'awaitDomainInfo');
       const usePost = optionalBoolean(args.usePost, 'usePost') ?? false;
 
       const result = await client.validateEmail(email, {
@@ -72,6 +78,7 @@ export const validateEmailTool: ToolHandler = {
         activityData,
         verifyPlus,
         domainInfo,
+        awaitDomainInfo,
         usePost,
       });
       return createSuccessResponse(result);

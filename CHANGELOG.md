@@ -9,14 +9,21 @@ and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0
 
 ### Added
 
+- `validate` / `validate_email`: `awaitDomainInfo`, sent as `await=true|false` only when set. With `domainInfo` it waits for the domain checks (up to about 30 seconds longer), so `domain_website_exists` and `domain_registrant_company_name` come back filled in rather than `"unchecked"`. The result also carries `domain_detected_services` (`integrations` and `services`, each entry with `name`, `key` and `category`) when `domainInfo` is set.
+
 - Cline setup: the README shows the hosted server's `cline_mcp_settings.json` entry (IDE: MCP Servers → Configure → Configure MCP Servers; CLI: `~/.cline/data/settings/cline_mcp_settings.json`) with `"type": "streamableHttp"`, without which Cline falls back to legacy SSE. `llms-install.md` walks agents through the hosted and `npx @zerobounce/mcp` installs and the two check prompts (`get_credits`, then `Validate valid@example.com`). `docs/configuration-cline.md` is the Cline configuration guide. `docs/assets/logo-400.png` is the 400×400 icon for the Cline MCP Marketplace listing.
 
 ### Changed
 
+- `@zerobounce/zero-bounce-sdk` ^5.1.1 (was ^5.0.1), which sends `await` and declares `domain_detected_services`.
 - Connection-check examples in the README and the Cursor and VS Code guides validate the sandbox address `valid@example.com`, which does not spend credits. Finder and activity examples say that those calls do. The `find_work_email` prompt says the lookup spends credits.
 - Cline settings file: `~/.cline/data/settings/cline_mcp_settings.json` is named as the file current Cline uses for both the IDE extension and the CLI, with the VS Code `globalStorage/saoudrizwan.claude-dev/settings/` path as the location for older extension versions.
 - Cline sign-in: the README, `llms-install.md`, and `docs/configuration-cline.md` say that Cline does not open the browser on its own. In the IDE the user clicks **Authenticate** on the server's row under MCP Servers → Configure; in the CLI, `cline mcp` → **Authorize OAuth**. `llms-install.md` tells the installing agent to wait for that sign-in before the check prompts. The Cline guide says Cline connects as soon as the settings file is saved, explains the local server's "ZeroBounce API key is required" answer (it has no `401`), and says `inbox_placement_test` uses one of the account's inbox placement tests rather than credits.
 - The Cursor, VS Code, Cline, and other-client guides, and `llms-install.md`, connect to the hosted server at `https://mcp.zerobounce.net/mcp` by default. A local install with an API key is only for when the user asks to run the server on their own machine.
+
+### Security
+
+- `cross-spawn` 7.1.2 (was 7.0.6), which `@modelcontextprotocol/sdk` installs with the server: 7.0.x allows command injection on Windows when spawning batch files (rated critical). `npm audit --omit=dev`, which the publish workflow runs, now reports nothing.
 
 ## [0.7.0] - 2026-11-26
 

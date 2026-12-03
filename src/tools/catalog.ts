@@ -45,7 +45,9 @@ const VALIDATE_OPTIONS =
   'ipAddress (optional) — subscriber IP if known; timeout (optional, 3-60) — seconds ZeroBounce ' +
   'may spend before answering unknown; activityData (optional) — include activity data; ' +
   'verifyPlus (optional) — deeper verification where available; domainInfo (optional) — website ' +
-  'availability and WHOIS registrant for the domain; usePost (optional) — send as POST.';
+  'availability, WHOIS registrant and detected services for the domain; awaitDomainInfo ' +
+  '(optional, with domainInfo) — wait for the domain checks, up to about 30 seconds longer; ' +
+  'usePost (optional) — send as POST.';
 
 const SEND_FILE_COMMON =
   'fileContent — CSV text; fileName — e.g. list.csv; hasHeaderRow (optional)';

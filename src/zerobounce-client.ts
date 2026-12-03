@@ -468,6 +468,7 @@ export class ZeroBounceClient {
       activityData?: boolean;
       verifyPlus?: boolean;
       domainInfo?: boolean;
+      awaitDomainInfo?: boolean;
       usePost?: boolean;
     }
   ): Promise<EmailValidationResult> {
@@ -477,6 +478,7 @@ export class ZeroBounceClient {
         options.activityData != null ||
         options.verifyPlus != null ||
         options.domainInfo != null ||
+        options.awaitDomainInfo != null ||
         options.usePost);
     const sdkArg = hasExtended
       ? {
@@ -485,6 +487,7 @@ export class ZeroBounceClient {
           activityData: options?.activityData,
           verifyPlus: options?.verifyPlus,
           domainInfo: options?.domainInfo,
+          awaitDomainInfo: options?.awaitDomainInfo,
           ...(options?.usePost ? { method: 'POST' as const } : {}),
         }
       : (options?.ipAddress ?? null);

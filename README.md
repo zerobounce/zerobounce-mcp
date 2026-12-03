@@ -466,7 +466,9 @@ would pass through the conversation).
 
 Validate a single email address. Returns status, sub-status and hygiene fields. Optional:
 `ipAddress`, `timeout` (3-60 seconds), `activityData`, `verifyPlus`, `domainInfo` (adds
-`domain_website_exists` and the WHOIS `domain_registrant_company_name`) and `usePost`.
+`domain_website_exists`, the WHOIS `domain_registrant_company_name` and
+`domain_detected_services`), `awaitDomainInfo` (with `domainInfo`: waits for those checks, up
+to about 30 seconds longer, instead of returning `"unchecked"`) and `usePost`.
 
 #### `validate_batch`
 

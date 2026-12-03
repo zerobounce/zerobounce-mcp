@@ -804,6 +804,32 @@ async function testArgumentHandling(origin, names) {
     );
   }
 
+  // validate sends await only when awaitDomainInfo is given, next to domain_info.
+  const validateTools = await rpc(origin, 'tools/list', {}, { 'X-ZeroBounce-Api-Key': 'validate-await-schema' });
+  for (const name of ['validate', 'validate_email']) {
+    const tool = (validateTools.message?.result?.tools ?? []).find((t) => t.name === name);
+    check(
+      tool?.inputSchema?.properties?.awaitDomainInfo?.type === 'boolean',
+      `${name} declares awaitDomainInfo as a boolean`,
+      JSON.stringify(tool?.inputSchema?.properties?.awaitDomainInfo)
+    );
+  }
+  for (const [label, awaitDomainInfo, expected] of [
+    ['validate-await-unset', undefined, undefined],
+    ['validate-await-true', true, 'true'],
+    ['validate-await-false', false, 'false'],
+  ]) {
+    const args = { email: 'valid@example.com', domainInfo: true };
+    if (awaitDomainInfo !== undefined) args.awaitDomainInfo = awaitDomainInfo;
+    await callTool(origin, label, 'validate', args);
+    const req = loggedRequests(label).find((r) => r.path === '/validate');
+    check(
+      req?.fields.domain_info === 'true' && req?.fields.await === expected,
+      `validate sends await=${expected ?? '(absent)'} when awaitDomainInfo is ${awaitDomainInfo}`,
+      JSON.stringify(req?.fields)
+    );
+  }
+
   // Every send-file tool can send has_header_row; validate and AI scoring can
   // send remove_duplicate, and validate its optional columns and allow_phase_2.
   // Each is sent only when given, so the request with only the required
